@@ -2,8 +2,8 @@
 > purchases-harmonyos-workspace@0.1.0 build:example
 > bash scripts/build-example.sh
 
-ohpm INFO: remove useless folder succeed: "/private/tmp/purchases-harmonyos-build/oh_modules/.ohpm/@community+purchases-harmonyos@9weqqjvjz4v+vtlqaeeycid+6mxqnhpwky5bedd9h1y="
-install completed in 0s 49ms
+ohpm INFO: remove useless folder succeed: "/private/tmp/purchases-harmonyos-build/oh_modules/.ohpm/@community+purchases-harmonyos@jazgqv0gpf35ux5qbu2tqs31fhmr1pwc5yod8ht7pqm="
+install completed in 0s 75ms
 > hvigor UP-TO-DATE :purchases:default@PreBuild...
 > hvigor Finished :purchases:default@ProcessOHPackageJson... after 1 ms
 > hvigor UP-TO-DATE :purchases:default@CreateHarBuildProfile...
@@ -20,35 +20,31 @@ install completed in 0s 49ms
 > hvigor Finished :purchases:default@ProcessStartupConfig... after 1 ms
 > hvigor Finished :purchases:default@BuildNativeWithNinja... after 1 ms
 > hvigor UP-TO-DATE :purchases:default@ProcessResource...
-> hvigor Finished :purchases:default@GenerateLoaderJson... after 10 ms
+> hvigor UP-TO-DATE :purchases:default@GenerateLoaderJson...
 > hvigor UP-TO-DATE :purchases:default@ProcessLibs...
 > hvigor Finished :purchases:default@CompileResource... after 1 ms
 > hvigor UP-TO-DATE :purchases:default@DoNativeStrip...
 > hvigor Finished :purchases:default@ProcessObfuscationFiles... after 1 ms
+> hvigor UP-TO-DATE :purchases:default@HarCompileArkTS...
 > hvigor UP-TO-DATE :purchases:default@CacheNativeLibs...
-> hvigor WARN: WARN: ArkTS:WARN File: /private/tmp/purchases-harmonyos-build/purchases/src/main/ets/HuaweiStore.ets:37:68
- 'price' has been deprecated.
-
-
-> hvigor Finished :purchases:default@HarCompileArkTS... after 2 s 346 ms
-> hvigor Finished :purchases:default@ProcessHarArtifacts... after 35 ms
-> hvigor Finished :purchases:default@PackageHar... after 19 ms
+> hvigor Finished :purchases:default@ProcessHarArtifacts... after 15 ms
+> hvigor Finished :purchases:default@PackageHar... after 16 ms
 > hvigor WARN: No signingConfig found for product default
-> hvigor Finished :purchases:default@PackageSignHar... after 7 ms
+> hvigor Finished :purchases:default@PackageSignHar... after 1 ms
 > hvigor Finished :purchases:default@PackingCheckHar... after 1 ms
 > hvigor Finished :purchases:default@CollectDebugSymbol... after 1 ms
 > hvigor Finished :purchases:assembleHar... after 1 ms
-> hvigor BUILD SUCCESSFUL in 4 s 241 ms
+> hvigor BUILD SUCCESSFUL in 1 s 416 ms
 ohpm INFO: remove useless folder succeed: "/private/tmp/purchases-harmonyos-build/oh_modules/.tmp"
-install completed in 0s 48ms
+install completed in 0s 58ms
 > hvigor WARN: The version number of the 'example' module does not comply with the SemVer specification.
                This will affect the installation and publication by ohpm.
                Make sure the value of version in the oh-package.json5 file of the module complies with the SemVer specification.
-> hvigor Finished :example:default@PreBuild... after 67 ms
+> hvigor Finished :example:default@PreBuild... after 75 ms
 > hvigor Finished :example:default@CreateModuleInfo... after 1 ms
 > hvigor UP-TO-DATE :example:default@GenerateMetadata...
 > hvigor Finished :example:default@ConfigureCmake... after 1 ms
-> hvigor Finished :example:default@MergeProfile... after 4 ms
+> hvigor Finished :example:default@MergeProfile... after 3 ms
 > hvigor UP-TO-DATE :example:default@CreateBuildProfile...
 > hvigor Finished :example:default@PreCheckSyscap... after 1 ms
 > hvigor Finished :example:default@GeneratePkgContextInfo... after 5 ms
@@ -58,31 +54,31 @@ install completed in 0s 48ms
 > hvigor UP-TO-DATE :example:default@MakePackInfo...
 > hvigor Finished :example:default@SyscapTransform... after 8 ms
 > hvigor Finished :example:default@ProcessProfile... after 59 ms
-> hvigor Finished :example:default@ProcessRouterMap... after 2 ms
+> hvigor Finished :example:default@ProcessRouterMap... after 1 ms
 > hvigor Finished :example:default@ProcessShareConfig... after 1 ms
 > hvigor Finished :example:default@ProcessStartupConfig... after 1 ms
 > hvigor Finished :example:default@BuildNativeWithNinja... after 1 ms
 > hvigor UP-TO-DATE :example:default@ProcessResource...
-> hvigor Finished :example:default@GenerateLoaderJson... after 4 ms
+> hvigor Finished :example:default@GenerateLoaderJson... after 3 ms
 > hvigor Finished :example:default@ProcessLibs... after 3 ms
-> hvigor Finished :example:default@CompileResource... after 190 ms
+> hvigor Finished :example:default@CompileResource... after 204 ms
 > hvigor UP-TO-DATE :example:default@DoNativeStrip...
-> hvigor Finished :example:default@BuildJS... after 1 ms
+> hvigor Finished :example:default@BuildJS... after 2 ms
 > hvigor UP-TO-DATE :example:default@CacheNativeLibs...
 > hvigor WARN: WARN: ArkTS:WARN File: /private/tmp/purchases-harmonyos-build/example/src/main/ets/entryability/EntryAbility.ets:4:60
  Function may throw exceptions. Special handling is required.
 
-WARN: ArkTS:WARN File: /private/tmp/purchases-harmonyos-build/oh_modules/.ohpm/@community+purchases-harmonyos@ow6rj++ejvngqgp+7cdq+q4t5b65488uw11ws68hsda=/oh_modules/@community/purchases-harmonyos/src/main/ets/HuaweiStore.ets:37:68
+WARN: ArkTS:WARN File: /private/tmp/purchases-harmonyos-build/oh_modules/.ohpm/@community+purchases-harmonyos@xalfetflwfyuvehecswjubp3eqdsdz+nhxodxduks7q=/oh_modules/@community/purchases-harmonyos/src/main/ets/HuaweiStore.ets:37:68
  'price' has been deprecated.
 
 
-> hvigor Finished :example:default@CompileArkTS... after 2 s 505 ms
+> hvigor Finished :example:default@CompileArkTS... after 4 s 54 ms
 > hvigor Finished :example:default@GeneratePkgModuleJson... after 2 ms
 > hvigor Finished :example:default@ProcessCompiledResources... after 1 ms
-> hvigor Finished :example:default@PackageHap... after 416 ms
-> hvigor Finished :example:default@PackingCheck... after 4 ms
+> hvigor Finished :example:default@PackageHap... after 534 ms
+> hvigor Finished :example:default@PackingCheck... after 5 ms
 > hvigor WARN: No signingConfig found for product default
 > hvigor Finished :example:default@SignHap... after 1 ms
 > hvigor Finished :example:default@CollectDebugSymbol... after 1 ms
 > hvigor Finished :example:assembleHap... after 1 ms
-> hvigor BUILD SUCCESSFUL in 4 s 885 ms
+> hvigor BUILD SUCCESSFUL in 7 s 227 ms

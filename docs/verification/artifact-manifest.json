@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-11T11:44:39.307746+00:00",
+  "created_at": "2026-12-11T11:59:45.053032+00:00",
   "version": "0.1.0",
   "validation": {
     "automated_tests": 116,
@@ -20,13 +20,13 @@
     },
     {
       "file": "artifacts/purchases-example-unsigned.hap",
-      "bytes": 81629,
-      "sha256": "e872c9d64b4d5a21b722033dfc7f4469ec6cb238894e5f44b429f9d83a9c6536"
+      "bytes": 81702,
+      "sha256": "5271d6403de5fc7b84ef02faf7aba93b3a9a48265e8b160819f7c6ee2381fd48"
     },
     {
       "file": "artifacts/purchases-harmonyos-0.1.0.har",
-      "bytes": 7018,
-      "sha256": "396e9127ffde8d59e04063feec20eafd0e2de5beb9e3cf2e5b5d564baf21b030"
+      "bytes": 8036,
+      "sha256": "c5a95f12d7cbc05cae55e8440ac58951ba777900ec0f3f8d1d739dc5db8ab3b4"
     }
   ],
   "sources": [
@@ -72,7 +72,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "5863cb35f9457de8b77c07baba30b91f8f5985bf9e1c204084491f66102f7844"
+      "sha256": "8559f67632d21de7772ee4005b8e2b2a1f7089317358eb7f452e2ce3030d954c"
     },
     {
       "file": "build-profile.json5",
@@ -83,16 +83,20 @@
       "sha256": "96cd41ea27aaef04f8345ff6a98237ed1ce10f52e9d4298a2f78f75042118af4"
     },
     {
+      "file": "docs/distribution.md",
+      "sha256": "176a898c8029f459689ec4e6936c1c90c9465b4d652f81ebd0cb93a136a6d533"
+    },
+    {
       "file": "docs/integration.md",
-      "sha256": "3fe56feb72575a6d98db32fc6123f791ba80226c5b849fb07e5fe450abbb5f6c"
+      "sha256": "80e845b26368930dc531f9df0b1665fd97ed5ce68c02f51bffea2657342ce1c2"
     },
     {
       "file": "docs/test-report.md",
-      "sha256": "9afee1f27c693aa42376ecf83f5b5f5dccb86bf52b28e954a05523ce7369c246"
+      "sha256": "61ba77f851c093142c764947295185510e345a38d2b594183c3a7c686abd3e07"
     },
     {
       "file": "docs/testing.md",
-      "sha256": "417b2b163fd16de67da0015d3f1465c99c6009ff9335e5083693b0375da9d773"
+      "sha256": "742a55b02daf384600400c3eb0a859de020e1b6445b9fcd2fa6064aea2e4d7eb"
     },
     {
       "file": "docs/upstream-proposal.md",
@@ -104,7 +108,7 @@
     },
     {
       "file": "docs/verification/native-build.log",
-      "sha256": "75d43a08255281c78f5b9d100ecf4b44910c4e77967f8bd9b94be4fc3eab3186"
+      "sha256": "72eea468a2f54be2e3e51bb87e1ce934098317043d07089ca2de6a719f73a511"
     },
     {
       "file": "docs/verification/node22-tests.log",
@@ -144,7 +148,7 @@
     },
     {
       "file": "example/src/main/ets/pages/Index.ets",
-      "sha256": "744ce6dd0112e57479e4637522b6bd5f478eab5008e7e62c79a6f08707000339"
+      "sha256": "4b21e96b936503b66863349095edb38ba4a136a0a3c574439a0482f1186aec7d"
     },
     {
       "file": "example/src/main/module.json5",
@@ -179,12 +183,20 @@
       "sha256": "741306ec08df661f29f933ac3770e4362df9eee0ebc11f203eb6f1f2dc5783fc"
     },
     {
+      "file": "purchases/CHANGELOG.md",
+      "sha256": "7e7b71df9406b89f6ef97b16060a4f1e8c19521ad0f990076dfdd8df49502ac4"
+    },
+    {
       "file": "purchases/Index.ets",
       "sha256": "404e7ebc36791420581a630030fad0560a362a2a2ad05c0d1ac1f5637e4bd8ae"
     },
     {
       "file": "purchases/LICENSE",
       "sha256": "ea7516e311778d5e53a6c29419f49e88a8ca390830d9cedb5ab492d34410cad4"
+    },
+    {
+      "file": "purchases/README.md",
+      "sha256": "879790a5a71a197e2038587b7cdfb50c09420cbf8b81dbfcf14e9a406c284ea1"
     },
     {
       "file": "purchases/build-profile.json5",
