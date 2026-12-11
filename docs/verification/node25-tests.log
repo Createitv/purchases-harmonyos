@@ -1,0 +1,153 @@
+
+> purchases-harmonyos-workspace@0.1.0 test
+> npm run build && node --test --experimental-test-coverage --test-coverage-include='dist/core/*.js' --test-coverage-include='dist/native/*.js' --test-coverage-include='server/*.mjs' tests/*.test.mjs
+
+
+> purchases-harmonyos-workspace@0.1.0 build
+> tsc -p tsconfig.json && node scripts/prepare-native-tests.mjs
+
+✔ session derives stable account binding from authenticated customer (131.904042ms)
+✔ bridge rejects unauthenticated clients, bad routes, methods and injected customer fields (29.336416ms)
+✔ verified delivery is durable and bound before external reporting (277.116542ms)
+✔ signed receipt cannot be transferred to another customer (74.054875ms)
+✔ outbox survives RC outage and restart, then re-queries current refund instead of replaying a grant (82.460291ms)
+✔ ledger rejects ownership replacement, stale status and equal-version contradiction (1.3085ms)
+✔ notification is persisted before ACK, deduplicated, retried and re-queries bound receipt (82.984042ms)
+✔ notification rejects wrong scope {"applicationId":"foreign"} (20.414125ms)
+✔ notification rejects wrong scope {"environment":"NORMAL"} (25.11675ms)
+✔ notification rejects wrong scope {"packageName":"other"} (15.685917ms)
+✔ notification rejects wrong scope {"type":0} (15.057792ms)
+✔ conflicting event ID is rejected and invalid JWS never reaches inbox (20.321583ms)
+✔ RC payload separates environments, uses stable subscription identity and preserves cancellation access (21.439ms)
+✔ one-time refund carries distinct payment IDs with negative refund amount (23.974625ms)
+✔ RevenueCat reports status before payment and uses app-specific secret only on server (23.596667ms)
+✔ RC HTTP failure is surfaced without leaking response body (0.909375ms)
+✔ invalid key configuration and malformed RC customer data are rejected (0.409875ms)
+✔ environment factory fails without complete configuration and authenticator (491.262333ms)
+✔ environment factory wires real verifier, durable ledger and authenticated session without provider requests (676.218875ms)
+✔ weak binding secret is rejected before opening delivery database (399.319959ms)
+✔ standalone reference server starts from file configuration and protects session endpoint (1189.152417ms)
+✔ live-check explicitly reports BLOCKED without credentials (186.578958ms)
+✔ unconfigured calls fail and do not lock future configuration (7.987417ms)
+✔ purchase verifies and delivers before acknowledging Huawei (0.988625ms)
+✔ backend rejection never acknowledges (0.391ms)
+✔ wrong verified product never acknowledges (1.581833ms)
+✔ wrong customer never acknowledges (2.552458ms)
+✔ acknowledgement failure is explicitly recoverable (0.536375ms)
+✔ already delivered order does not finish again (0.130375ms)
+✔ cancellation does not reach verification (2.590667ms)
+✔ concurrent purchase, logout, reconfigure and customer calls cannot race identity (61.107209ms)
+✔ failed reconfiguration clears previous identity (10.536208ms)
+✔ restore paginates both types and deduplicates receipts (0.836542ms)
+✔ restore continues other purchases after one invalid receipt and reports partial failure (10.443041ms)
+✔ restore catches repeated continuation token and does not report success (4.258875ms)
+✔ restore of empty account returns fresh customer info (0.174333ms)
+✔ invalid catalog fails: [] (0.233667ms)
+✔ invalid catalog fails: [{"id":"","type":1}] (0.0805ms)
+✔ invalid catalog fails: [{"id":"id","type":0}] (0.063125ms)
+✔ invalid catalog fails: [{"id":"id","type":3}] (0.056542ms)
+✔ invalid catalog fails: [{"id":"id","type":1},{"id":"id","type":2}] (0.065417ms)
+✔ catalog rejects partial store result and wrong product type (0.17225ms)
+✔ listener errors and mutation cannot affect purchase result or other listeners (2.39325ms)
+✔ entitlement expiry: {"isActive":true,"expirationDateMillis":2000,"expected":true} (0.364541ms)
+✔ entitlement expiry: {"isActive":true,"expirationDateMillis":1000,"expected":false} (0.197708ms)
+✔ entitlement expiry: {"isActive":false,"expirationDateMillis":null,"expected":false} (0.100292ms)
+✔ entitlement expiry: {"isActive":true,"expirationDateMillis":null,"expected":true} (0.071625ms)
+✔ subscription manager forwards the group (0.174875ms)
+✔ invalid customer response is rejected: null (0.120125ms)
+✔ invalid customer response is rejected: {"appUserID":"bob","entitlements":[]} (0.059875ms)
+✔ invalid customer response is rejected: {"appUserID":"alice","entitlements":[{}]} (0.621125ms)
+✔ invalid customer response is rejected: {"appUserID":"alice","entitlements":[{"identifier":"p","productIdentifier":"p","isActive":true,"expirationDateMillis":"forever"}]} (0.165333ms)
+✔ invalid receipt length fails before bridge: 0 (0.21225ms)
+✔ invalid receipt length fails before bridge: 65537 (0.075375ms)
+✔ malformed delivery never finishes: null (0.106416ms)
+✔ malformed delivery never finishes: {"productID":"p","productType":2,"purchaseToken":42,"purchaseOrderID":"o","shouldFinish":true} (0.065833ms)
+✔ null verification response fails closed (0.109ms)
+✔ restore malformed pagination fails and unlocks SDK for a subsequent call (0.527625ms)
+✔ unsupported consumable purchase is rejected before opening store (0.337167ms)
+✔ cryptographic chain and ES256 signature verify against pinned root (99.509459ms)
+✔ reject unsupported protected header {"alg":"none"} (3.287792ms)
+✔ reject unsupported protected header {"alg":"HS256"} (1.257041ms)
+✔ reject unsupported protected header {"crit":[]} (1.919666ms)
+✔ reject unsupported protected header {"b64":false} (1.855042ms)
+✔ reject unsupported protected header {"x5c":[]} (1.824416ms)
+✔ reject unsupported protected header {"x5c":["not-a-cert"]} (4.209167ms)
+✔ reject tampered signed payload (41.568833ms)
+✔ reject truncated signature and malformed compact JWS (64.240666ms)
+✔ reject untrusted root, CA used as leaf, and future signing time (613.562542ms)
+✔ current certificates must be valid now; historical receipt cannot replace current server verification (23.241959ms)
+✔ Huawei API JWT authenticates exact body with ES256, correct audience and bounded expiry (63.114417ms)
+✔ reject wrong signing key and unsupported query type (84.481625ms)
+✔ provider error and oversized JSON fail closed (1.774042ms)
+✔ fresh authoritative query required before nonconsumable delivery (24.864375ms)
+✔ finishStatus=1 is already delivered, =2 and omitted are acknowledged after delivery (43.750208ms)
+✔ reject wrong signed scope or malformed order {"applicationId":"foreign"} (7.883916ms)
+✔ reject wrong signed scope or malformed order {"environment":"NORMAL"} (7.329583ms)
+✔ reject wrong signed scope or malformed order {"packageName":"foreign"} (6.873834ms)
+✔ reject wrong signed scope or malformed order {"developerPayload":"bob"} (9.211708ms)
+✔ reject wrong signed scope or malformed order {"productId":"unknown"} (5.6005ms)
+✔ reject wrong signed scope or malformed order {"productType":"0"} (7.048125ms)
+✔ reject wrong signed scope or malformed order {"purchaseTime":-1} (6.325042ms)
+✔ reject wrong signed scope or malformed order {"finishStatus":"bad"} (5.624667ms)
+✔ reject wrong signed scope or malformed order {"price":-1} (6.299958ms)
+✔ reject wrong signed scope or malformed order {"currency":"bad"} (5.907916ms)
+✔ reject wrong signed scope or malformed order {"revocationTime":9007199254740991} (6.270958ms)
+✔ valid historical receipt cannot hide current refund (14.850458ms)
+✔ current server order mismatch and invalid current signature fail (22.980958ms)
+✔ authoritative subscription lifecycle 1 10000 (15.702875ms)
+✔ authoritative subscription lifecycle 1 -1 (14.503917ms)
+✔ authoritative subscription lifecycle 2 10000 (12.967417ms)
+✔ authoritative subscription lifecycle 3 10000 (13.383292ms)
+✔ authoritative subscription lifecycle 5 10000 (12.274042ms)
+✔ subscription cancellation keeps access until expiry and carries renewal setting (13.796083ms)
+✔ reject subscription generation substitution and mixed signed wrapper (29.088208ms)
+✔ valid purchase wrapper is supported (10.986167ms)
+✔ reject valid ES256 leaf without the Huawei IAP certificate purpose (345.237083ms)
+✔ reject signature-valid chain that exceeds trusted root path length (357.285458ms)
+✔ socket integration: SDK -> native HTTP adapter -> authenticated bridge -> signed Huawei query -> SQLite -> RC -> finish; then refund reconciliation (1126.694125ms)
+✔ native store uses Huawei API with binding and supported product types (6.025833ms)
+✔ native purchase maps actual Huawei error 1001860000 (3.048125ms)
+✔ native purchase maps actual Huawei error 1001860001 (0.17075ms)
+✔ native restore explicitly queries ALL and forwards pagination (2.156708ms)
+✔ native acknowledgement only suppresses already-finished error (3.1475ms)
+✔ native bridge rejects unsafe/noncanonical origin http://example.com (2.568833ms)
+✔ native bridge rejects unsafe/noncanonical origin https://example.com/path (5.451375ms)
+✔ native bridge rejects unsafe/noncanonical origin https://user:pass@example.com (1.099958ms)
+✔ native bridge rejects unsafe/noncanonical origin https://example.com?key=a (0.10325ms)
+✔ native bridge rejects unsafe/noncanonical origin https://example.com/ (0.30475ms)
+✔ native HTTP sets bounded responses, no redirect, no cache; destroys request after success (5.360833ms)
+✔ native bridge includes only receipt in POST and handles errors without response leaks (7.301291ms)
+✔ native bridge categorizes transport failure and invalid token (4.183834ms)
+✔ native environment and catalog errors retain safe store error category (1.925291ms)
+✔ native subscription management forwards group and reports store rejection (0.67525ms)
+✔ native restore maps store error and empty continuation correctly (0.223416ms)
+✔ native HTTP rejects oversized response and destroys client (0.671416ms)
+ℹ tests 116
+ℹ suites 0
+ℹ pass 116
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4728.881166
+ℹ start of coverage report
+ℹ -------------------------------------------------------------------
+ℹ file               | line % | branch % | funcs % | uncovered lines
+ℹ -------------------------------------------------------------------
+ℹ dist               |        |          |         |
+ℹ  core              |        |          |         |
+ℹ   Purchases.js     |  99.10 |    98.91 |  100.00 | 31-32
+ℹ   Types.js         | 100.00 |    96.15 |  100.00 |
+ℹ  native            |        |          |         |
+ℹ   BridgeBackend.js | 100.00 |    92.59 |  100.00 |
+ℹ   HuaweiStore.js   |  96.55 |    90.63 |  100.00 | 31-32 72
+ℹ server             |        |          |         |
+ℹ  bridge.mjs        |  97.35 |    85.29 |  100.00 | 91-93
+ℹ  config.mjs        | 100.00 |   100.00 |  100.00 |
+ℹ  huawei.mjs        | 100.00 |    91.06 |  100.00 |
+ℹ  ledger.mjs        | 100.00 |    91.18 |  100.00 |
+ℹ  revenuecat.mjs    | 100.00 |    68.89 |  100.00 |
+ℹ -------------------------------------------------------------------
+ℹ all files          |  99.12 |    90.23 |  100.00 |
+ℹ -------------------------------------------------------------------
+ℹ end of coverage report

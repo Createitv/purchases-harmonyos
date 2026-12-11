@@ -1,0 +1,5 @@
+[
+  { "id": "premium.monthly", "type": 2 },
+  { "id": "premium.annual", "type": 2 },
+  { "id": "premium.lifetime", "type": 1 }
+]

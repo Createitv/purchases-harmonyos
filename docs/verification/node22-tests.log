@@ -1,0 +1,712 @@
+TAP version 13
+# (node:55947) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: session derives stable account binding from authenticated customer
+ok 1 - session derives stable account binding from authenticated customer
+  ---
+  duration_ms: 101.147042
+  type: 'test'
+  ...
+# Subtest: bridge rejects unauthenticated clients, bad routes, methods and injected customer fields
+ok 2 - bridge rejects unauthenticated clients, bad routes, methods and injected customer fields
+  ---
+  duration_ms: 20.755625
+  type: 'test'
+  ...
+# Subtest: verified delivery is durable and bound before external reporting
+ok 3 - verified delivery is durable and bound before external reporting
+  ---
+  duration_ms: 167.784542
+  type: 'test'
+  ...
+# Subtest: signed receipt cannot be transferred to another customer
+ok 4 - signed receipt cannot be transferred to another customer
+  ---
+  duration_ms: 64.666208
+  type: 'test'
+  ...
+# Subtest: outbox survives RC outage and restart, then re-queries current refund instead of replaying a grant
+ok 5 - outbox survives RC outage and restart, then re-queries current refund instead of replaying a grant
+  ---
+  duration_ms: 94.6605
+  type: 'test'
+  ...
+# Subtest: ledger rejects ownership replacement, stale status and equal-version contradiction
+ok 6 - ledger rejects ownership replacement, stale status and equal-version contradiction
+  ---
+  duration_ms: 6.593
+  type: 'test'
+  ...
+# Subtest: notification is persisted before ACK, deduplicated, retried and re-queries bound receipt
+ok 7 - notification is persisted before ACK, deduplicated, retried and re-queries bound receipt
+  ---
+  duration_ms: 207.008208
+  type: 'test'
+  ...
+# Subtest: notification rejects wrong scope {"applicationId":"foreign"}
+ok 8 - notification rejects wrong scope {"applicationId":"foreign"}
+  ---
+  duration_ms: 17.451917
+  type: 'test'
+  ...
+# Subtest: notification rejects wrong scope {"environment":"NORMAL"}
+ok 9 - notification rejects wrong scope {"environment":"NORMAL"}
+  ---
+  duration_ms: 16.631208
+  type: 'test'
+  ...
+# Subtest: notification rejects wrong scope {"packageName":"other"}
+ok 10 - notification rejects wrong scope {"packageName":"other"}
+  ---
+  duration_ms: 21.448958
+  type: 'test'
+  ...
+# Subtest: notification rejects wrong scope {"type":0}
+ok 11 - notification rejects wrong scope {"type":0}
+  ---
+  duration_ms: 10.198458
+  type: 'test'
+  ...
+# Subtest: conflicting event ID is rejected and invalid JWS never reaches inbox
+ok 12 - conflicting event ID is rejected and invalid JWS never reaches inbox
+  ---
+  duration_ms: 24.338417
+  type: 'test'
+  ...
+# Subtest: RC payload separates environments, uses stable subscription identity and preserves cancellation access
+ok 13 - RC payload separates environments, uses stable subscription identity and preserves cancellation access
+  ---
+  duration_ms: 18.790209
+  type: 'test'
+  ...
+# Subtest: one-time refund carries distinct payment IDs with negative refund amount
+ok 14 - one-time refund carries distinct payment IDs with negative refund amount
+  ---
+  duration_ms: 21.790292
+  type: 'test'
+  ...
+# Subtest: RevenueCat reports status before payment and uses app-specific secret only on server
+ok 15 - RevenueCat reports status before payment and uses app-specific secret only on server
+  ---
+  duration_ms: 23.947916
+  type: 'test'
+  ...
+# Subtest: RC HTTP failure is surfaced without leaking response body
+ok 16 - RC HTTP failure is surfaced without leaking response body
+  ---
+  duration_ms: 0.989167
+  type: 'test'
+  ...
+# Subtest: invalid key configuration and malformed RC customer data are rejected
+ok 17 - invalid key configuration and malformed RC customer data are rejected
+  ---
+  duration_ms: 0.375542
+  type: 'test'
+  ...
+# (node:55948) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: environment factory fails without complete configuration and authenticator
+ok 18 - environment factory fails without complete configuration and authenticator
+  ---
+  duration_ms: 933.853834
+  type: 'test'
+  ...
+# Subtest: environment factory wires real verifier, durable ledger and authenticated session without provider requests
+ok 19 - environment factory wires real verifier, durable ledger and authenticated session without provider requests
+  ---
+  duration_ms: 697.475166
+  type: 'test'
+  ...
+# Subtest: weak binding secret is rejected before opening delivery database
+ok 20 - weak binding secret is rejected before opening delivery database
+  ---
+  duration_ms: 430.882208
+  type: 'test'
+  ...
+# Subtest: standalone reference server starts from file configuration and protects session endpoint
+ok 21 - standalone reference server starts from file configuration and protects session endpoint
+  ---
+  duration_ms: 1503.59675
+  type: 'test'
+  ...
+# Subtest: live-check explicitly reports BLOCKED without credentials
+ok 22 - live-check explicitly reports BLOCKED without credentials
+  ---
+  duration_ms: 98.147125
+  type: 'test'
+  ...
+# Subtest: unconfigured calls fail and do not lock future configuration
+ok 23 - unconfigured calls fail and do not lock future configuration
+  ---
+  duration_ms: 6.041292
+  type: 'test'
+  ...
+# Subtest: purchase verifies and delivers before acknowledging Huawei
+ok 24 - purchase verifies and delivers before acknowledging Huawei
+  ---
+  duration_ms: 0.558833
+  type: 'test'
+  ...
+# Subtest: backend rejection never acknowledges
+ok 25 - backend rejection never acknowledges
+  ---
+  duration_ms: 0.243083
+  type: 'test'
+  ...
+# Subtest: wrong verified product never acknowledges
+ok 26 - wrong verified product never acknowledges
+  ---
+  duration_ms: 0.246583
+  type: 'test'
+  ...
+# Subtest: wrong customer never acknowledges
+ok 27 - wrong customer never acknowledges
+  ---
+  duration_ms: 1.750291
+  type: 'test'
+  ...
+# Subtest: acknowledgement failure is explicitly recoverable
+ok 28 - acknowledgement failure is explicitly recoverable
+  ---
+  duration_ms: 0.719417
+  type: 'test'
+  ...
+# Subtest: already delivered order does not finish again
+ok 29 - already delivered order does not finish again
+  ---
+  duration_ms: 1.762917
+  type: 'test'
+  ...
+# Subtest: cancellation does not reach verification
+ok 30 - cancellation does not reach verification
+  ---
+  duration_ms: 0.875833
+  type: 'test'
+  ...
+# Subtest: concurrent purchase, logout, reconfigure and customer calls cannot race identity
+ok 31 - concurrent purchase, logout, reconfigure and customer calls cannot race identity
+  ---
+  duration_ms: 26.575834
+  type: 'test'
+  ...
+# Subtest: failed reconfiguration clears previous identity
+ok 32 - failed reconfiguration clears previous identity
+  ---
+  duration_ms: 3.450167
+  type: 'test'
+  ...
+# Subtest: restore paginates both types and deduplicates receipts
+ok 33 - restore paginates both types and deduplicates receipts
+  ---
+  duration_ms: 0.708458
+  type: 'test'
+  ...
+# Subtest: restore continues other purchases after one invalid receipt and reports partial failure
+ok 34 - restore continues other purchases after one invalid receipt and reports partial failure
+  ---
+  duration_ms: 1.602125
+  type: 'test'
+  ...
+# Subtest: restore catches repeated continuation token and does not report success
+ok 35 - restore catches repeated continuation token and does not report success
+  ---
+  duration_ms: 0.429625
+  type: 'test'
+  ...
+# Subtest: restore of empty account returns fresh customer info
+ok 36 - restore of empty account returns fresh customer info
+  ---
+  duration_ms: 0.6695
+  type: 'test'
+  ...
+# Subtest: invalid catalog fails: []
+ok 37 - invalid catalog fails: []
+  ---
+  duration_ms: 1.63225
+  type: 'test'
+  ...
+# Subtest: invalid catalog fails: [{"id":"","type":1}]
+ok 38 - invalid catalog fails: [{"id":"","type":1}]
+  ---
+  duration_ms: 0.204333
+  type: 'test'
+  ...
+# Subtest: invalid catalog fails: [{"id":"id","type":0}]
+ok 39 - invalid catalog fails: [{"id":"id","type":0}]
+  ---
+  duration_ms: 0.510791
+  type: 'test'
+  ...
+# Subtest: invalid catalog fails: [{"id":"id","type":3}]
+ok 40 - invalid catalog fails: [{"id":"id","type":3}]
+  ---
+  duration_ms: 0.238167
+  type: 'test'
+  ...
+# Subtest: invalid catalog fails: [{"id":"id","type":1},{"id":"id","type":2}]
+ok 41 - invalid catalog fails: [{"id":"id","type":1},{"id":"id","type":2}]
+  ---
+  duration_ms: 0.074959
+  type: 'test'
+  ...
+# Subtest: catalog rejects partial store result and wrong product type
+ok 42 - catalog rejects partial store result and wrong product type
+  ---
+  duration_ms: 0.64375
+  type: 'test'
+  ...
+# Subtest: listener errors and mutation cannot affect purchase result or other listeners
+ok 43 - listener errors and mutation cannot affect purchase result or other listeners
+  ---
+  duration_ms: 5.582125
+  type: 'test'
+  ...
+# Subtest: entitlement expiry: {"isActive":true,"expirationDateMillis":2000,"expected":true}
+ok 44 - entitlement expiry: {"isActive":true,"expirationDateMillis":2000,"expected":true}
+  ---
+  duration_ms: 0.98275
+  type: 'test'
+  ...
+# Subtest: entitlement expiry: {"isActive":true,"expirationDateMillis":1000,"expected":false}
+ok 45 - entitlement expiry: {"isActive":true,"expirationDateMillis":1000,"expected":false}
+  ---
+  duration_ms: 0.123375
+  type: 'test'
+  ...
+# Subtest: entitlement expiry: {"isActive":false,"expirationDateMillis":null,"expected":false}
+ok 46 - entitlement expiry: {"isActive":false,"expirationDateMillis":null,"expected":false}
+  ---
+  duration_ms: 0.049958
+  type: 'test'
+  ...
+# Subtest: entitlement expiry: {"isActive":true,"expirationDateMillis":null,"expected":true}
+ok 47 - entitlement expiry: {"isActive":true,"expirationDateMillis":null,"expected":true}
+  ---
+  duration_ms: 0.040916
+  type: 'test'
+  ...
+# Subtest: subscription manager forwards the group
+ok 48 - subscription manager forwards the group
+  ---
+  duration_ms: 0.457834
+  type: 'test'
+  ...
+# Subtest: invalid customer response is rejected: null
+ok 49 - invalid customer response is rejected: null
+  ---
+  duration_ms: 0.275833
+  type: 'test'
+  ...
+# Subtest: invalid customer response is rejected: {"appUserID":"bob","entitlements":[]}
+ok 50 - invalid customer response is rejected: {"appUserID":"bob","entitlements":[]}
+  ---
+  duration_ms: 0.148667
+  type: 'test'
+  ...
+# Subtest: invalid customer response is rejected: {"appUserID":"alice","entitlements":[{}]}
+ok 51 - invalid customer response is rejected: {"appUserID":"alice","entitlements":[{}]}
+  ---
+  duration_ms: 0.098917
+  type: 'test'
+  ...
+# Subtest: invalid customer response is rejected: {"appUserID":"alice","entitlements":[{"identifier":"p","productIdentifier":"p","isActive":true,"expirationDateMillis":"forever"}]}
+ok 52 - invalid customer response is rejected: {"appUserID":"alice","entitlements":[{"identifier":"p","productIdentifier":"p","isActive":true,"expirationDateMillis":"forever"}]}
+  ---
+  duration_ms: 0.066625
+  type: 'test'
+  ...
+# Subtest: invalid receipt length fails before bridge: 0
+ok 53 - invalid receipt length fails before bridge: 0
+  ---
+  duration_ms: 0.472125
+  type: 'test'
+  ...
+# Subtest: invalid receipt length fails before bridge: 65537
+ok 54 - invalid receipt length fails before bridge: 65537
+  ---
+  duration_ms: 0.104792
+  type: 'test'
+  ...
+# Subtest: malformed delivery never finishes: null
+ok 55 - malformed delivery never finishes: null
+  ---
+  duration_ms: 0.755542
+  type: 'test'
+  ...
+# Subtest: malformed delivery never finishes: {"productID":"p","productType":2,"purchaseToken":42,"purchaseOrderID":"o","shouldFinish":true}
+ok 56 - malformed delivery never finishes: {"productID":"p","productType":2,"purchaseToken":42,"purchaseOrderID":"o","shouldFinish":true}
+  ---
+  duration_ms: 0.091667
+  type: 'test'
+  ...
+# Subtest: null verification response fails closed
+ok 57 - null verification response fails closed
+  ---
+  duration_ms: 0.8495
+  type: 'test'
+  ...
+# Subtest: restore malformed pagination fails and unlocks SDK for a subsequent call
+ok 58 - restore malformed pagination fails and unlocks SDK for a subsequent call
+  ---
+  duration_ms: 2.139542
+  type: 'test'
+  ...
+# Subtest: unsupported consumable purchase is rejected before opening store
+ok 59 - unsupported consumable purchase is rejected before opening store
+  ---
+  duration_ms: 4.507416
+  type: 'test'
+  ...
+# Subtest: cryptographic chain and ES256 signature verify against pinned root
+ok 60 - cryptographic chain and ES256 signature verify against pinned root
+  ---
+  duration_ms: 85.536417
+  type: 'test'
+  ...
+# Subtest: reject unsupported protected header {"alg":"none"}
+ok 61 - reject unsupported protected header {"alg":"none"}
+  ---
+  duration_ms: 2.423542
+  type: 'test'
+  ...
+# Subtest: reject unsupported protected header {"alg":"HS256"}
+ok 62 - reject unsupported protected header {"alg":"HS256"}
+  ---
+  duration_ms: 1.258959
+  type: 'test'
+  ...
+# Subtest: reject unsupported protected header {"crit":[]}
+ok 63 - reject unsupported protected header {"crit":[]}
+  ---
+  duration_ms: 1.63675
+  type: 'test'
+  ...
+# Subtest: reject unsupported protected header {"b64":false}
+ok 64 - reject unsupported protected header {"b64":false}
+  ---
+  duration_ms: 1.011125
+  type: 'test'
+  ...
+# Subtest: reject unsupported protected header {"x5c":[]}
+ok 65 - reject unsupported protected header {"x5c":[]}
+  ---
+  duration_ms: 1.206958
+  type: 'test'
+  ...
+# Subtest: reject unsupported protected header {"x5c":["not-a-cert"]}
+ok 66 - reject unsupported protected header {"x5c":["not-a-cert"]}
+  ---
+  duration_ms: 1.2055
+  type: 'test'
+  ...
+# Subtest: reject tampered signed payload
+ok 67 - reject tampered signed payload
+  ---
+  duration_ms: 17.567917
+  type: 'test'
+  ...
+# Subtest: reject truncated signature and malformed compact JWS
+ok 68 - reject truncated signature and malformed compact JWS
+  ---
+  duration_ms: 16.683417
+  type: 'test'
+  ...
+# Subtest: reject untrusted root, CA used as leaf, and future signing time
+ok 69 - reject untrusted root, CA used as leaf, and future signing time
+  ---
+  duration_ms: 651.593459
+  type: 'test'
+  ...
+# Subtest: current certificates must be valid now; historical receipt cannot replace current server verification
+ok 70 - current certificates must be valid now; historical receipt cannot replace current server verification
+  ---
+  duration_ms: 24.760875
+  type: 'test'
+  ...
+# Subtest: Huawei API JWT authenticates exact body with ES256, correct audience and bounded expiry
+ok 71 - Huawei API JWT authenticates exact body with ES256, correct audience and bounded expiry
+  ---
+  duration_ms: 35.144
+  type: 'test'
+  ...
+# Subtest: reject wrong signing key and unsupported query type
+ok 72 - reject wrong signing key and unsupported query type
+  ---
+  duration_ms: 150.167833
+  type: 'test'
+  ...
+# Subtest: provider error and oversized JSON fail closed
+ok 73 - provider error and oversized JSON fail closed
+  ---
+  duration_ms: 2.060917
+  type: 'test'
+  ...
+# Subtest: fresh authoritative query required before nonconsumable delivery
+ok 74 - fresh authoritative query required before nonconsumable delivery
+  ---
+  duration_ms: 17.318583
+  type: 'test'
+  ...
+# Subtest: finishStatus=1 is already delivered, =2 and omitted are acknowledged after delivery
+ok 75 - finishStatus=1 is already delivered, =2 and omitted are acknowledged after delivery
+  ---
+  duration_ms: 65.465042
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"applicationId":"foreign"}
+ok 76 - reject wrong signed scope or malformed order {"applicationId":"foreign"}
+  ---
+  duration_ms: 8.333875
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"environment":"NORMAL"}
+ok 77 - reject wrong signed scope or malformed order {"environment":"NORMAL"}
+  ---
+  duration_ms: 8.209375
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"packageName":"foreign"}
+ok 78 - reject wrong signed scope or malformed order {"packageName":"foreign"}
+  ---
+  duration_ms: 3.312875
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"developerPayload":"bob"}
+ok 79 - reject wrong signed scope or malformed order {"developerPayload":"bob"}
+  ---
+  duration_ms: 8.257208
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"productId":"unknown"}
+ok 80 - reject wrong signed scope or malformed order {"productId":"unknown"}
+  ---
+  duration_ms: 9.440917
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"productType":"0"}
+ok 81 - reject wrong signed scope or malformed order {"productType":"0"}
+  ---
+  duration_ms: 9.308166
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"purchaseTime":-1}
+ok 82 - reject wrong signed scope or malformed order {"purchaseTime":-1}
+  ---
+  duration_ms: 4.472208
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"finishStatus":"bad"}
+ok 83 - reject wrong signed scope or malformed order {"finishStatus":"bad"}
+  ---
+  duration_ms: 4.629458
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"price":-1}
+ok 84 - reject wrong signed scope or malformed order {"price":-1}
+  ---
+  duration_ms: 7.828583
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"currency":"bad"}
+ok 85 - reject wrong signed scope or malformed order {"currency":"bad"}
+  ---
+  duration_ms: 4.256834
+  type: 'test'
+  ...
+# Subtest: reject wrong signed scope or malformed order {"revocationTime":9007199254740991}
+ok 86 - reject wrong signed scope or malformed order {"revocationTime":9007199254740991}
+  ---
+  duration_ms: 5.272709
+  type: 'test'
+  ...
+# Subtest: valid historical receipt cannot hide current refund
+ok 87 - valid historical receipt cannot hide current refund
+  ---
+  duration_ms: 12.463791
+  type: 'test'
+  ...
+# Subtest: current server order mismatch and invalid current signature fail
+ok 88 - current server order mismatch and invalid current signature fail
+  ---
+  duration_ms: 24.608959
+  type: 'test'
+  ...
+# Subtest: authoritative subscription lifecycle 1 10000
+ok 89 - authoritative subscription lifecycle 1 10000
+  ---
+  duration_ms: 10.635916
+  type: 'test'
+  ...
+# Subtest: authoritative subscription lifecycle 1 -1
+ok 90 - authoritative subscription lifecycle 1 -1
+  ---
+  duration_ms: 13.559208
+  type: 'test'
+  ...
+# Subtest: authoritative subscription lifecycle 2 10000
+ok 91 - authoritative subscription lifecycle 2 10000
+  ---
+  duration_ms: 9.882
+  type: 'test'
+  ...
+# Subtest: authoritative subscription lifecycle 3 10000
+ok 92 - authoritative subscription lifecycle 3 10000
+  ---
+  duration_ms: 7.726625
+  type: 'test'
+  ...
+# Subtest: authoritative subscription lifecycle 5 10000
+ok 93 - authoritative subscription lifecycle 5 10000
+  ---
+  duration_ms: 14.693708
+  type: 'test'
+  ...
+# Subtest: subscription cancellation keeps access until expiry and carries renewal setting
+ok 94 - subscription cancellation keeps access until expiry and carries renewal setting
+  ---
+  duration_ms: 9.929042
+  type: 'test'
+  ...
+# Subtest: reject subscription generation substitution and mixed signed wrapper
+ok 95 - reject subscription generation substitution and mixed signed wrapper
+  ---
+  duration_ms: 23.408708
+  type: 'test'
+  ...
+# Subtest: valid purchase wrapper is supported
+ok 96 - valid purchase wrapper is supported
+  ---
+  duration_ms: 12.35725
+  type: 'test'
+  ...
+# Subtest: reject valid ES256 leaf without the Huawei IAP certificate purpose
+ok 97 - reject valid ES256 leaf without the Huawei IAP certificate purpose
+  ---
+  duration_ms: 707.184792
+  type: 'test'
+  ...
+# Subtest: reject signature-valid chain that exceeds trusted root path length
+ok 98 - reject signature-valid chain that exceeds trusted root path length
+  ---
+  duration_ms: 401.709875
+  type: 'test'
+  ...
+# (node:55951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: socket integration: SDK -> native HTTP adapter -> authenticated bridge -> signed Huawei query -> SQLite -> RC -> finish; then refund reconciliation
+ok 99 - socket integration: SDK -> native HTTP adapter -> authenticated bridge -> signed Huawei query -> SQLite -> RC -> finish; then refund reconciliation
+  ---
+  duration_ms: 1539.547916
+  type: 'test'
+  ...
+# Subtest: native store uses Huawei API with binding and supported product types
+ok 100 - native store uses Huawei API with binding and supported product types
+  ---
+  duration_ms: 2.665083
+  type: 'test'
+  ...
+# Subtest: native purchase maps actual Huawei error 1001860000
+ok 101 - native purchase maps actual Huawei error 1001860000
+  ---
+  duration_ms: 1.91025
+  type: 'test'
+  ...
+# Subtest: native purchase maps actual Huawei error 1001860001
+ok 102 - native purchase maps actual Huawei error 1001860001
+  ---
+  duration_ms: 0.476292
+  type: 'test'
+  ...
+# Subtest: native restore explicitly queries ALL and forwards pagination
+ok 103 - native restore explicitly queries ALL and forwards pagination
+  ---
+  duration_ms: 1.374583
+  type: 'test'
+  ...
+# Subtest: native acknowledgement only suppresses already-finished error
+ok 104 - native acknowledgement only suppresses already-finished error
+  ---
+  duration_ms: 0.902666
+  type: 'test'
+  ...
+# Subtest: native bridge rejects unsafe/noncanonical origin http://example.com
+ok 105 - native bridge rejects unsafe/noncanonical origin http://example.com
+  ---
+  duration_ms: 1.67525
+  type: 'test'
+  ...
+# Subtest: native bridge rejects unsafe/noncanonical origin https://example.com/path
+ok 106 - native bridge rejects unsafe/noncanonical origin https://example.com/path
+  ---
+  duration_ms: 2.889416
+  type: 'test'
+  ...
+# Subtest: native bridge rejects unsafe/noncanonical origin https://user:pass@example.com
+ok 107 - native bridge rejects unsafe/noncanonical origin https://user:pass@example.com
+  ---
+  duration_ms: 0.484917
+  type: 'test'
+  ...
+# Subtest: native bridge rejects unsafe/noncanonical origin https://example.com?key=a
+ok 108 - native bridge rejects unsafe/noncanonical origin https://example.com?key=a
+  ---
+  duration_ms: 0.489875
+  type: 'test'
+  ...
+# Subtest: native bridge rejects unsafe/noncanonical origin https://example.com/
+ok 109 - native bridge rejects unsafe/noncanonical origin https://example.com/
+  ---
+  duration_ms: 2.987125
+  type: 'test'
+  ...
+# Subtest: native HTTP sets bounded responses, no redirect, no cache; destroys request after success
+ok 110 - native HTTP sets bounded responses, no redirect, no cache; destroys request after success
+  ---
+  duration_ms: 2.227042
+  type: 'test'
+  ...
+# Subtest: native bridge includes only receipt in POST and handles errors without response leaks
+ok 111 - native bridge includes only receipt in POST and handles errors without response leaks
+  ---
+  duration_ms: 0.707708
+  type: 'test'
+  ...
+# Subtest: native bridge categorizes transport failure and invalid token
+ok 112 - native bridge categorizes transport failure and invalid token
+  ---
+  duration_ms: 1.125125
+  type: 'test'
+  ...
+# Subtest: native environment and catalog errors retain safe store error category
+ok 113 - native environment and catalog errors retain safe store error category
+  ---
+  duration_ms: 0.629542
+  type: 'test'
+  ...
+# Subtest: native subscription management forwards group and reports store rejection
+ok 114 - native subscription management forwards group and reports store rejection
+  ---
+  duration_ms: 0.427916
+  type: 'test'
+  ...
+# Subtest: native restore maps store error and empty continuation correctly
+ok 115 - native restore maps store error and empty continuation correctly
+  ---
+  duration_ms: 0.665834
+  type: 'test'
+  ...
+# Subtest: native HTTP rejects oversized response and destroys client
+ok 116 - native HTTP rejects oversized response and destroys client
+  ---
+  duration_ms: 0.250708
+  type: 'test'
+  ...
+1..116
+# tests 116
+# suites 0
+# pass 116
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4975.854625

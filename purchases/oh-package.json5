@@ -1,0 +1,6 @@
+{
+  "name": "@community/purchases-harmonyos", "version": "0.1.0",
+  "description": "Unofficial HarmonyOS IAP client with a RevenueCat external purchases bridge",
+  "main": "Index.ets", "author": "Community contributors", "license": "MIT",
+  "dependencies": {}
+}

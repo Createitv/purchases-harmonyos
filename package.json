@@ -1,0 +1,26 @@
+{
+  "name": "purchases-harmonyos-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/prepare-native-tests.mjs",
+    "test": "npm run build && node --test --experimental-test-coverage --test-coverage-include='dist/core/*.js' --test-coverage-include='dist/native/*.js' --test-coverage-include='server/*.mjs' tests/*.test.mjs",
+    "test:integration": "npm run build && node --test tests/integration.test.mjs",
+    "build:har": "bash scripts/build-har.sh",
+    "pack:server": "npm pack ./server --pack-destination artifacts",
+    "test:live": "node scripts/live-check.mjs",
+    "build:example": "bash scripts/build-example.sh",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@peculiar/x509": "3.1.0",
+    "reflect-metadata": "0.2.2"
+  }
+}

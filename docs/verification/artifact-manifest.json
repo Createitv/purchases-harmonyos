@@ -1,0 +1,310 @@
+{
+  "created_at": "2026-12-11T11:44:39.307746+00:00",
+  "version": "0.1.0",
+  "validation": {
+    "automated_tests": 116,
+    "node_versions": [
+      "22.22.1",
+      "25.8.1"
+    ],
+    "line_coverage": 99.12,
+    "branch_coverage": 90.23,
+    "native_sdk": "HarmonyOS 6.1.1(24)",
+    "live_provider_validation": "BLOCKED"
+  },
+  "artifacts": [
+    {
+      "file": "artifacts/community-purchases-harmonyos-bridge-0.1.0.tgz",
+      "bytes": 10407,
+      "sha256": "f36e20c4895895217a6ee0c3558d5a036754590da6cf591384d29b8b7260944f"
+    },
+    {
+      "file": "artifacts/purchases-example-unsigned.hap",
+      "bytes": 81629,
+      "sha256": "e872c9d64b4d5a21b722033dfc7f4469ec6cb238894e5f44b429f9d83a9c6536"
+    },
+    {
+      "file": "artifacts/purchases-harmonyos-0.1.0.har",
+      "bytes": 7018,
+      "sha256": "396e9127ffde8d59e04063feec20eafd0e2de5beb9e3cf2e5b5d564baf21b030"
+    }
+  ],
+  "sources": [
+    {
+      "file": ".env.example",
+      "sha256": "89dcbb91aa1ab79e4a72b774d8a7101130827b9df59f6acad7b71f772c3a0f94"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "sha256": "0acb35b5c3ba1009db40b0ed0715523765f36561b01f614d633693ac7b467b55"
+    },
+    {
+      "file": ".gitignore",
+      "sha256": "9d388df6fd662c38c6bb3acd5f2f1386f7cf5544fcabd18c33eedd7d8dc8a948"
+    },
+    {
+      "file": "AppScope/app.json5",
+      "sha256": "4d4c5f4e3398399a6ddb3c56e206c4880cd537440b2bd2bce0c22a6d17ee353f"
+    },
+    {
+      "file": "AppScope/resources/base/element/color.json",
+      "sha256": "2b84c32c3cd170b13a2ceef7e0424e35466017a0428308d7f3c161be75dd9de1"
+    },
+    {
+      "file": "AppScope/resources/base/element/string.json",
+      "sha256": "a4db7edf5df5b21a17fa650d20e8f20306657b5e736cb965eed61b8f81dff493"
+    },
+    {
+      "file": "AppScope/resources/base/media/icon.svg",
+      "sha256": "0b6e301cbb726ba2f4c6b44f26d7734851449383059919e825bfdcb44e9bee83"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "sha256": "7e7b71df9406b89f6ef97b16060a4f1e8c19521ad0f990076dfdd8df49502ac4"
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "sha256": "7ee6ee3849f3e7fe5b1ac9ca0700db9e43d75931d1cbff2b08119123c6f508e3"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "ea7516e311778d5e53a6c29419f49e88a8ca390830d9cedb5ab492d34410cad4"
+    },
+    {
+      "file": "README.md",
+      "sha256": "5863cb35f9457de8b77c07baba30b91f8f5985bf9e1c204084491f66102f7844"
+    },
+    {
+      "file": "build-profile.json5",
+      "sha256": "a0461b8c10f52ade4ec4c8f2fc179c4023a94f37d594786e0d526205307271a9"
+    },
+    {
+      "file": "config/products.example.json",
+      "sha256": "96cd41ea27aaef04f8345ff6a98237ed1ce10f52e9d4298a2f78f75042118af4"
+    },
+    {
+      "file": "docs/integration.md",
+      "sha256": "3fe56feb72575a6d98db32fc6123f791ba80226c5b849fb07e5fe450abbb5f6c"
+    },
+    {
+      "file": "docs/test-report.md",
+      "sha256": "9afee1f27c693aa42376ecf83f5b5f5dccb86bf52b28e954a05523ce7369c246"
+    },
+    {
+      "file": "docs/testing.md",
+      "sha256": "417b2b163fd16de67da0015d3f1465c99c6009ff9335e5083693b0375da9d773"
+    },
+    {
+      "file": "docs/upstream-proposal.md",
+      "sha256": "be6b8e6e38699039e4473c45f15821d8a970f0efe3d9120b0f89536f1ea46636"
+    },
+    {
+      "file": "docs/verification/live-check.json",
+      "sha256": "64fae61e68ce52d52eb6afac4ce21c5a773fc5ad07da386fe2ccb559ea69cf42"
+    },
+    {
+      "file": "docs/verification/native-build.log",
+      "sha256": "75d43a08255281c78f5b9d100ecf4b44910c4e77967f8bd9b94be4fc3eab3186"
+    },
+    {
+      "file": "docs/verification/node22-tests.log",
+      "sha256": "fc4ecfcf560e576a1067b0a4fc1381a7c78c6961e3c6e7d3141a2b3b49ffe91f"
+    },
+    {
+      "file": "docs/verification/node25-tests.log",
+      "sha256": "ccc7879999ce5526a6d554cf95bd5f1701d1d4334c420da11ab517b9cad6dd76"
+    },
+    {
+      "file": "docs/verification/npm-audit.json",
+      "sha256": "34aef4a1b29a8fa4c2d2b2170f22974fa8ddd2feaaca845e7a9739c302413a03"
+    },
+    {
+      "file": "docs/verification/packaged-bridge-smoke.log",
+      "sha256": "be40bf1073c8d4c46e1415bf9757063cac7d59493b59db2e6d34efb893af3fe5"
+    },
+    {
+      "file": "example/build-profile.json5",
+      "sha256": "ad43ce82e4298ac57f47a17408c758d420718ac8e071d8f240c6f0c1d079bdbd"
+    },
+    {
+      "file": "example/hvigorfile.ts",
+      "sha256": "f547983dcab9c8fff87cc3ddedb22bb98063663c5b8afe18bb32e131311ec289"
+    },
+    {
+      "file": "example/oh-package.json5",
+      "sha256": "b77e2815bf32f80f7ef0da9e8956513277c6dd0a162d035b81735be86ff06047"
+    },
+    {
+      "file": "example/src/main/ets/Config.ets",
+      "sha256": "9a265ef5f520b5bf983be5155c4d1ce0e8fb6bd841310ab7d5c2a5c8fb67cb61"
+    },
+    {
+      "file": "example/src/main/ets/entryability/EntryAbility.ets",
+      "sha256": "9f0b637e811c7e528c4001c07048681d017223f641c0b950773bfb6674f8192d"
+    },
+    {
+      "file": "example/src/main/ets/pages/Index.ets",
+      "sha256": "744ce6dd0112e57479e4637522b6bd5f478eab5008e7e62c79a6f08707000339"
+    },
+    {
+      "file": "example/src/main/module.json5",
+      "sha256": "2661666b6b633ff8b872072b22088648e630f7b3ef0368a455a219c728e645ec"
+    },
+    {
+      "file": "example/src/main/resources/base/media/icon.svg",
+      "sha256": "0b6e301cbb726ba2f4c6b44f26d7734851449383059919e825bfdcb44e9bee83"
+    },
+    {
+      "file": "example/src/main/resources/base/profile/main_pages.json",
+      "sha256": "4ca3fb089a34d7f463b3af626b3d472b4ae5b2021c64606d272c926535fe0814"
+    },
+    {
+      "file": "hvigor/hvigor-config.json5",
+      "sha256": "2cffbb7dc726e64e8bcdb97b253a065283ef7bfed9bd016e303bee2806c5c370"
+    },
+    {
+      "file": "hvigorfile.ts",
+      "sha256": "2378c5e0c5246005ada73a67e8c9834fa08adb9ffd6fb6c219051456753bed5a"
+    },
+    {
+      "file": "oh-package.json5",
+      "sha256": "b49091d1074caaf354d631116c046d940745fc17c7ce14b2defe53b2ae4a1bf2"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "1135a7498a417d6f5a96a744d024cde9a46a9c5ac7e76c741d33602cf38a2e1e"
+    },
+    {
+      "file": "package.json",
+      "sha256": "741306ec08df661f29f933ac3770e4362df9eee0ebc11f203eb6f1f2dc5783fc"
+    },
+    {
+      "file": "purchases/Index.ets",
+      "sha256": "404e7ebc36791420581a630030fad0560a362a2a2ad05c0d1ac1f5637e4bd8ae"
+    },
+    {
+      "file": "purchases/LICENSE",
+      "sha256": "ea7516e311778d5e53a6c29419f49e88a8ca390830d9cedb5ab492d34410cad4"
+    },
+    {
+      "file": "purchases/build-profile.json5",
+      "sha256": "3a100f6d1b7c3104db4155a4e4d20cfe88bdbba26b045c5aa648a238483b28a4"
+    },
+    {
+      "file": "purchases/hvigorfile.ts",
+      "sha256": "ec10a36e82caa46c6e8acc7475d6a889080c130e6d825335745a52d03dd3b0de"
+    },
+    {
+      "file": "purchases/oh-package.json5",
+      "sha256": "f20998cbc3a257c2db7b004587342592e35e8e9ad1c933436e527a1c03a910c8"
+    },
+    {
+      "file": "purchases/src/main/ets/BridgeBackend.ets",
+      "sha256": "a965d84bc7676e3223631ada5e0199a63107b2a26a9aa136740479cf261f1a00"
+    },
+    {
+      "file": "purchases/src/main/ets/HuaweiStore.ets",
+      "sha256": "8ca287ec23622f827fcfb97a30bd81710b8a1b44680b57af3d19c1bf5ada172a"
+    },
+    {
+      "file": "purchases/src/main/ets/core/Purchases.ts",
+      "sha256": "f3fe244d32a173671138e3669d4f755f9beb68de7ddef73c34c9c642c66ffce8"
+    },
+    {
+      "file": "purchases/src/main/ets/core/Types.ts",
+      "sha256": "12d4edda60d268c36562f63ab61b0c36db3ad8fbfab43fd586672ab37a807a63"
+    },
+    {
+      "file": "purchases/src/main/module.json5",
+      "sha256": "7fcd0fbca21d5093d1356829b62435559aac5579bad0776562c1401105c64928"
+    },
+    {
+      "file": "scripts/build-example.sh",
+      "sha256": "4d826532535e9f6907bc59721164cc52d7142629772af800ef10feccebbad412"
+    },
+    {
+      "file": "scripts/build-har.sh",
+      "sha256": "d9ec39d9d8790bf709fcdcaa8738bbcea634b8bb0d6cff6950e12a62c089a886"
+    },
+    {
+      "file": "scripts/live-check.mjs",
+      "sha256": "5fcdb793eb911a614f3b198fce8693fd6f55fd93370d3f3f450fc01d74248041"
+    },
+    {
+      "file": "scripts/prepare-native-tests.mjs",
+      "sha256": "55d597d30ad4e7521e750e0fd926f35dccdc4342d44a275fba0fa1b4f2cd9dd3"
+    },
+    {
+      "file": "scripts/serve.mjs",
+      "sha256": "da4c48073a4bd09754d346964d54ca693a54231796ff19b0f8442963467fecff"
+    },
+    {
+      "file": "server/LICENSE",
+      "sha256": "ea7516e311778d5e53a6c29419f49e88a8ca390830d9cedb5ab492d34410cad4"
+    },
+    {
+      "file": "server/README.md",
+      "sha256": "de3f20ebbf93d3d1610ca3961f6e0bff0eeaaf2ef5c0398bc7bf0d866027d8d9"
+    },
+    {
+      "file": "server/bridge.mjs",
+      "sha256": "257004715c8d0c07c24299e97857276cf1570de9d12e66cc1d01080d42dfec9c"
+    },
+    {
+      "file": "server/config.mjs",
+      "sha256": "40c61231ba6ce96b65ec5042d3c8a63541c6f7b3d20ae0bcd008371a36fa2235"
+    },
+    {
+      "file": "server/huawei.mjs",
+      "sha256": "02ea3c6d5a17cb47feea0bfecad2145c1fc9e4caaba008a015f01c35470e50eb"
+    },
+    {
+      "file": "server/index.mjs",
+      "sha256": "e2aa631665ad17db26695da7cdd66e7e824deb5a171f8fe00cd54474461a1ced"
+    },
+    {
+      "file": "server/ledger.mjs",
+      "sha256": "1b0fb157b72db701b9b5694d968bdd8ac15457f94139c95eaa917041ed27042e"
+    },
+    {
+      "file": "server/package.json",
+      "sha256": "f01f144b81d8435698c987cf18b818735d7983cea4fd3988fb99bfbf0e2151ba"
+    },
+    {
+      "file": "server/revenuecat.mjs",
+      "sha256": "27490e429a81b3ebf9cb154f843587865ed1b2bf4eaea121a7d7b90b1f877861"
+    },
+    {
+      "file": "tests/bridge.test.mjs",
+      "sha256": "580e94f9e9f6c6c975d5901a197ef947107019a86043c4b788fbdefd4e740cdb"
+    },
+    {
+      "file": "tests/config.test.mjs",
+      "sha256": "589d395506630633467bc13ed9a3bf01509870631becac6feda4c985656bd65d"
+    },
+    {
+      "file": "tests/core.test.mjs",
+      "sha256": "3a4c16e59d953bc2e4799486e46a808165f25301dbd73c155dcd5dc4addfcd12"
+    },
+    {
+      "file": "tests/helpers.mjs",
+      "sha256": "924857c76a2066e19b1529e87f8104d540460df8f28487d4b403f3b0c4f56ded"
+    },
+    {
+      "file": "tests/huawei.test.mjs",
+      "sha256": "b85ae1724d82f781820faa138fe25bf12429857e74501a1ad61e1dd4ee97ef52"
+    },
+    {
+      "file": "tests/integration.test.mjs",
+      "sha256": "d3905139b83703c1279b19128019f0000d568f2af004f82857ea6f67863f431b"
+    },
+    {
+      "file": "tests/native.test.mjs",
+      "sha256": "dd8a27524a29f0b2efcc1048b25885cfbeeb38f45130c1f0bfccda7b07c28442"
+    },
+    {
+      "file": "tsconfig.json",
+      "sha256": "2c69ea7589dfab38795d71b12030d2affd90996ec951af6ca850ac7f3fa16cd5"
+    }
+  ]
+}

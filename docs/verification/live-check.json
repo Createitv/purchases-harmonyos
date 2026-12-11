@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "missing": [
+    "BRIDGE_ORIGIN",
+    "BRIDGE_ACCESS_TOKEN"
+  ],
+  "explanation": "An authenticated sandbox bridge and a signed Huawei sandbox receipt are required for live verification."
+}
