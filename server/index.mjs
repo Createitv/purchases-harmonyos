@@ -5,3 +5,4 @@ export { PurchasesBridge } from './bridge.mjs';
 export { createBridgeFromEnvironment } from './config.mjs';
 export { SandboxAuth } from './sandbox-auth.mjs';
 export { createSandboxApplication } from './sandbox-app.mjs';
+export { RevenueCatWebhooks } from './revenuecat-webhooks.mjs';

@@ -1,0 +1,136 @@
+
+> purchases-harmonyos-workspace@0.1.0 build:example
+> bash scripts/build-example.sh
+
+ohpm INFO: remove useless folder succeed: "<BUILD_ROOT>/oh_modules/.ohpm/@community+purchases-harmonyos@rmrtl1yeoxjwhwyclaj51e+qvz85r97+21tpaxbb8uo="
+install completed in 0s 56ms
+> hvigor WARN: The version number of the '@community/purchases-harmonyos' module does not comply with the SemVer specification.
+               This will affect the installation and publication by ohpm.
+               Make sure the value of version in the oh-package.json5 file of the module complies with the SemVer specification.
+> hvigor Finished :purchases:default@PreBuild... after 115 ms
+> hvigor Finished :purchases:default@ProcessOHPackageJson... after 1 ms
+> hvigor Finished :purchases:default@CreateHarBuildProfile... after 1 ms
+> hvigor Finished :purchases:default@CreateHarModuleInfo... after 1 ms
+> hvigor Finished :purchases:default@ConfigureCmake... after 1 ms
+> hvigor Finished :purchases:default@MergeProfile... after 3 ms
+> hvigor Finished :purchases:default@GeneratePkgContextInfo... after 6 ms
+> hvigor Finished :purchases:default@ProcessIntegratedHsp... after 1 ms
+> hvigor Finished :purchases:default@ProcessModulePrivacyProfile... after 1 ms
+> hvigor Finished :purchases:default@BuildNativeWithCmake... after 1 ms
+> hvigor Finished :purchases:default@ProcessProfile... after 118 ms
+> hvigor Finished :purchases:default@ProcessRouterMap... after 1 ms
+> hvigor Finished :purchases:default@ProcessShareConfig... after 1 ms
+> hvigor Finished :purchases:default@ProcessStartupConfig... after 1 ms
+> hvigor Finished :purchases:default@BuildNativeWithNinja... after 1 ms
+> hvigor UP-TO-DATE :purchases:default@ProcessResource...
+> hvigor UP-TO-DATE :purchases:default@GenerateLoaderJson...
+> hvigor Finished :purchases:default@ProcessLibs... after 4 ms
+> hvigor Finished :purchases:default@CompileResource... after 1 ms
+> hvigor UP-TO-DATE :purchases:default@DoNativeStrip...
+> hvigor Finished :purchases:default@ProcessObfuscationFiles... after 1 ms
+> hvigor UP-TO-DATE :purchases:default@CacheNativeLibs...
+> hvigor WARN: WARN: ArkTS:WARN File: <BUILD_ROOT>/purchases/src/main/ets/HuaweiStore.ets:37:68
+ 'price' has been deprecated.
+
+
+> hvigor Finished :purchases:default@HarCompileArkTS... after 3 s 147 ms
+> hvigor Finished :purchases:default@ProcessHarArtifacts... after 23 ms
+> hvigor Finished :purchases:default@PackageHar... after 22 ms
+> hvigor WARN: No signingConfig found for product default
+> hvigor Finished :purchases:default@PackageSignHar... after 1 ms
+> hvigor Finished :purchases:default@PackingCheckHar... after 1 ms
+> hvigor Finished :purchases:default@CollectDebugSymbol... after 1 ms
+> hvigor Finished :purchases:assembleHar... after 1 ms
+> hvigor BUILD SUCCESSFUL in 6 s 12 ms
+ohpm INFO: remove useless folder succeed: "<BUILD_ROOT>/oh_modules/.tmp"
+install completed in 0s 71ms
+Applied sandbox app metadata, HTTPS origin and private signing configuration to build copy.
+> hvigor WARN: The version number of the 'example' module does not comply with the SemVer specification.
+               This will affect the installation and publication by ohpm.
+               Make sure the value of version in the oh-package.json5 file of the module complies with the SemVer specification.
+> hvigor Finished :example:default@PreBuild... after 79 ms
+> hvigor Finished :example:default@CreateModuleInfo... after 1 ms
+> hvigor Finished :example:default@GenerateMetadata... after 1 ms
+> hvigor Finished :example:default@ConfigureCmake... after 1 ms
+> hvigor Finished :example:default@MergeProfile... after 3 ms
+> hvigor Finished :example:default@CreateBuildProfile... after 1 ms
+> hvigor Finished :example:default@PreCheckSyscap... after 1 ms
+> hvigor Finished :example:default@GeneratePkgContextInfo... after 5 ms
+> hvigor UP-TO-DATE :example:default@GeneratePkgSdkInfo...
+> hvigor Finished :example:default@ProcessIntegratedHsp... after 1 ms
+> hvigor Finished :example:default@BuildNativeWithCmake... after 1 ms
+> hvigor Finished :example:default@MakePackInfo... after 2 ms
+> hvigor Finished :example:default@SyscapTransform... after 9 ms
+> hvigor Finished :example:default@ProcessProfile... after 73 ms
+> hvigor Finished :example:default@ProcessRouterMap... after 2 ms
+> hvigor Finished :example:default@ProcessShareConfig... after 1 ms
+> hvigor Finished :example:default@ProcessStartupConfig... after 1 ms
+> hvigor Finished :example:default@BuildNativeWithNinja... after 1 ms
+> hvigor UP-TO-DATE :example:default@ProcessResource...
+> hvigor Finished :example:default@GenerateLoaderJson... after 4 ms
+> hvigor Finished :example:default@ProcessLibs... after 3 ms
+> hvigor Finished :example:default@CompileResource... after 304 ms
+> hvigor UP-TO-DATE :example:default@DoNativeStrip...
+> hvigor Finished :example:default@BuildJS... after 2 ms
+> hvigor UP-TO-DATE :example:default@CacheNativeLibs...
+> hvigor WARN: WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/entryability/EntryAbility.ets:4:60
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/oh_modules/.ohpm/@community+purchases-harmonyos@d2siurftdzqxw3j0doiwoyrxfj6cfavc50ye+fyqads=/oh_modules/@community/purchases-harmonyos/src/main/ets/HuaweiStore.ets:37:68
+ 'price' has been deprecated.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:34:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:36:29
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:37:28
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:38:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:39:32
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:54:36
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:79:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:79:66
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:80:19
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:80:72
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:80:124
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:104:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:104:59
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:105:23
+ Function may throw exceptions. Special handling is required.
+
+WARN: ArkTS:WARN File: <BUILD_ROOT>/example/src/main/ets/SandboxSession.ets:105:62
+ Function may throw exceptions. Special handling is required.
+
+
+> hvigor Finished :example:default@CompileArkTS... after 9 s 647 ms
+> hvigor Finished :example:default@GeneratePkgModuleJson... after 4 ms
+> hvigor Finished :example:default@ProcessCompiledResources... after 1 ms
+> hvigor Finished :example:default@PackageHap... after 1 s 108 ms
+> hvigor Finished :example:default@PackingCheck... after 13 ms
+> hvigor Finished :example:default@SignHap... after 1 s 880 ms
+> hvigor Finished :example:default@CollectDebugSymbol... after 2 ms
+> hvigor Finished :example:assembleHap... after 1 ms
+> hvigor BUILD SUCCESSFUL in 18 s 975 ms

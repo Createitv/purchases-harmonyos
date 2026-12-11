@@ -28,7 +28,7 @@ let running = false;
 const timer = setInterval(async () => {
     if (running) return;
     running = true;
-    try { await bridge.processNotifications(); await bridge.reconcile(); }
+    try { await bridge.processNotifications(); await bridge.reconcile(); await bridge.revenueCatWebhooks?.process(); }
     catch { console.error('Background reconciliation deferred.'); }
     finally { running = false; }
 }, 60000);

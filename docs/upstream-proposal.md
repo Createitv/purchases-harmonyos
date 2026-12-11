@@ -1,21 +1,36 @@
-# Draft: Community HarmonyOS / ArkTS SDK and Huawei IAP bridge
+# Draft support submission: HarmonyOS / ArkTS community SDK
 
-Status: local proposal only. Not submitted to RevenueCat. No official endorsement.
+**Not sent.** Device restore regression verification and the remaining real Huawei subscription/refund lifecycle checks must pass before submitting a readiness claim. Follow the [official submission route and evidence checklist](upstream-requirements.md).
 
-I would like to contribute a community HarmonyOS SDK for native ArkTS applications. The prototype uses Huawei's HarmonyOS IAP Kit for purchases and a server-side integration with RevenueCat's External Purchases API.
+## Subject
 
-The implementation currently includes non-consumable products and auto-renewable subscriptions, authenticated account binding, paginated restore, acknowledgement after durable verified delivery, signed Huawei current-status queries, external purchase/payment reporting, notification processing and reconciliation. It includes an ArkUI sample that consumes a packaged HAR and automated tests with temporary X.509 chains and real ES256 signatures.
+Community HarmonyOS / ArkTS SDK: Huawei IAP through External Purchases API
 
-This is an external-provider bridge, not a native Huawei store integration in RevenueCat's backend. It does not provide API parity with the existing official SDKs, RevenueCat Paywalls, Offerings, Customer Center, anonymous user migration, or consumable products.
+## Message draft
 
-Before proposing an upstream repository or PR, could the SDK team clarify:
+Hi RevenueCat team,
 
-1. Is Huawei HarmonyOS IAP an acceptable use of the External Purchases API? Are there additional product, lifecycle or billing constraints?
-2. Would RevenueCat consider hosting a community ArkTS SDK, or prefer a separately maintained integration?
-3. What API shape, backend contracts, packaging, licensing and CI/device test requirements would you expect?
-4. Is there a preferred way to map Huawei subscription group generations, product changes, payments, refunds and account ownership?
-5. Would you prefer an integration guide first, followed by a minimal SDK after the bridge is validated with real sandbox transactions?
+I am building native HarmonyOS apps and would like to contribute a maintained ArkTS community SDK that lets developers connect Huawei IAP to RevenueCat through the External Purchases API.
 
-Local validation and limitations are recorded in `docs/test-report.md`. Real Huawei sandbox purchase/renewal/refund and RevenueCat production interoperability have not yet been validated. No production-readiness claim is intended.
+The source is public and in English: https://github.com/Createitv/purchases-harmonyos. It includes a packaged HAR, an ArkUI test app, a Node.js verification bridge, automated tests and reproducible setup instructions.
 
-Contribution guidance checked: https://github.com/RevenueCat/purchases-android/blob/main/CONTRIBUTING.md
+I realize HarmonyOS is a smaller ecosystem and your team may not have a compatible device available. I am preparing a short English walkthrough showing the actual device, Huawei sandbox checkout, server verification, acknowledgement, RevenueCat customer readback, restore and notification handling. Password entry and private keys are omitted. The test report distinguishes real device transactions from simulated tests and synthetic events sent directly to RevenueCat.
+
+A physical-device non-consumable sandbox purchase has already completed the full Huawei verification → durable delivery → RevenueCat synchronization → device acknowledgement flow. Independent RevenueCat API and dashboard readbacks show the mapped lifetime entitlement. A real Huawei purchase notification was received and processed, and a dashboard-issued RevenueCat TEST event returned HTTP 200 with Authorization and HMAC validation. Current detailed evidence is in [the validation report](https://github.com/Createitv/purchases-harmonyos/blob/main/docs/test-report.md).
+
+This is an external-provider bridge, rather than a native Huawei store integration in RevenueCat's backend. The initial scope is non-consumables and auto-renewable subscriptions, with authenticated account binding, paginated restore, signed current-status verification, deduplicated payment/refund reporting, durable notifications and reconciliation. It does not claim official SDK API parity, Offerings, RevenueCat Paywalls, Customer Center, anonymous-account migration or consumables.
+
+Before proposing a repository transfer or an upstream PR, could you advise whether Huawei HarmonyOS IAP is an appropriate use of the External Purchases API, and whether you would prefer a separately maintained community SDK, a documentation contribution, or another integration route? I would also appreciate any requirements concerning the API shape, packaging, lifecycle/account mappings and device-test evidence.
+
+I can maintain the HarmonyOS implementation, run follow-up tests on hardware and adapt the contribution to your review feedback. I would like to keep the work easy to assess without creating a device-support burden for your team.
+
+Thank you for taking a look.
+
+## Materials to attach after the submission gate passes
+
+- The exact source commit and successful Node 22/24 CI run.
+- HAR checksum and minimal sample instructions; no private signing profiles or signed device-restricted HAPs.
+- The final English walkthrough video and its chapter list.
+- A concise matrix of physical-device purchase, restore, subscription lifecycle, refund, webhook and retry results, including any documented exclusions.
+
+The final message must be updated to the completed test scope before it is sent. Do not use the draft's wording to imply that untested lifecycle scenarios passed.

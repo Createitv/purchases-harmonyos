@@ -12,3 +12,8 @@ test('deployment refuses production and does not place secret values in public r
     assert.equal(deployment.spec.replicas, 1); assert.equal(deployment.spec.template.spec.automountServiceAccountToken, false);
     assert.equal(api.securityContext.runAsNonRoot, true);
 });
+test('a changed product catalog changes the deployed pod template', () => {
+    const before = sandboxResources(config, Buffer.from('archive')).find(x => x.kind === 'Deployment');
+    const after = sandboxResources({ ...config, products: [{ id: 'premium.monthly', type: 2 }] }, Buffer.from('archive')).find(x => x.kind === 'Deployment');
+    assert.notDeepEqual(before.spec.template, after.spec.template);
+});

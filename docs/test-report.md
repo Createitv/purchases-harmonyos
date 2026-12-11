@@ -1,15 +1,15 @@
 # Validation report — 2026-12-12
 
-The English test app compiles and signs successfully, and its dedicated HTTPS backend is deployed. Real RevenueCat sandbox transport probes and a Huawei authentication comparison have passed. **Physical-device Huawei payments, device acknowledgement, real Huawei notifications, and production readiness remain unverified.**
+The English test app compiles and signs successfully, and its dedicated HTTPS backend is deployed. Real RevenueCat sandbox transport probes and a Huawei authentication comparison have passed. A physical-device non-consumable purchase, device acknowledgement and real Huawei purchase notification have now passed. **Subscription lifecycle, real Huawei refunds, final restore regression verification and production readiness remain incomplete.**
 
 ## Executed checks
 
 | Check | Recorded result | Scope |
 | --- | --- | --- |
 | Strict TypeScript compilation | Passed | SDK core types and declaration output |
-| Automated tests (Node 25.8.1) | **129 / 129 passed; 0 failed, 0 skipped** | Core, native adapters, cryptography, bridge, configuration, and HTTP integration |
+| Automated tests (Node 25.8.1) | **139 / 139 passed; 0 failed, 0 skipped** | Core, native adapters, cryptography, bridge, configuration, and HTTP integration |
 | Compatibility tests (Node 22.22.1) | **116 / 116 passed; 0 failed, 0 skipped** | Earlier baseline; current matrix is verified in GitHub Actions |
-| Implementation coverage | Lines **99.25%**, branches **89.68%**, functions **98.51%** | Loaded core/native/server implementations; not physical-device or store coverage |
+| Implementation coverage | Lines **99.33%**, branches **88.79%**, functions **99.33%** | Loaded core/native/server implementations; not physical-device or store coverage |
 | Dependency audit | **0 known vulnerabilities** | npm audit database at execution time; not a security certification |
 | Native HAR build | **BUILD SUCCESSFUL** | DevEco / HarmonyOS 6.1.1(24), ArkTS compilation and HAR packaging |
 | HAR consumer build | **BUILD SUCCESSFUL** | Test app consumes the packaged HAR and compiles both unsigned and signed sandbox HAPs |
@@ -18,6 +18,8 @@ The English test app compiles and signs successfully, and its dedicated HTTPS ba
 | SDK HTTP flow | Passed | Real local socket; simulated Huawei/RevenueCat responses with real JWS signatures |
 | Public HTTPS sandbox | **Passed** | Pairing, session, real RevenueCat customer read, configuration, status, reconciliation, logout and revoked-token rejection |
 | Live RevenueCat probes | **Passed** | Synthetic sandbox one-time grant/refund; subscription grant, cancellation, billing retry, recovery and expiration |
+| Physical-device non-consumable | **Passed** | Real sandbox checkout, current-status verification, durable delivery, RevenueCat entitlement, device acknowledgement and independent readback |
+| Real notifications | **Passed within recorded scope** | One Huawei purchase event processed; RevenueCat dashboard TEST returned 200 with Authorization/HMAC; synthetic RevenueCat purchase/cancellation events delivered and re-read |
 | Huawei API authentication | **Accepted** | Valid signature reaches invalid-payment-token validation (HTTP 200); deliberately invalid signature returns HTTP 401. No real order was supplied |
 | GitHub Actions baseline | **Passed on Node 22 and 24** | [Run 48776316925](https://github.com/Createitv/purchases-harmonyos/actions/runs/48776316925), commit `0039ec0cb699b860829e70a5bd028fd4a5b190cf`; later runs are listed in Actions |
 
@@ -56,15 +58,22 @@ The source directory contains non-ASCII characters, so scripts compile in an iso
 
 ## Pending device acceptance
 
-`hdc list targets` returned `[Empty]`. Installation, launch, Huawei product availability for a real tester, purchase, acknowledgement, restore, renewal, cancellation, expiration, refund and closed-app notification delivery have not run. A connected, authorized HarmonyOS device and Huawei sandbox tester account are required. Draft catalog records are not evidence of device-visible availability.
+The authorized USB device was connected, the signed app installed and launched, and all three Huawei product names/prices returned successfully. Non-consumable sandbox checkout completed without a charge. The app reported completed verification, synchronization and acknowledgement. Independent backend and RevenueCat dashboard/API reads show `premium.lifetime` active, one delivery and zero pending sync. A real Huawei notification was received and processed.
 
-Synthetic events sent directly to RevenueCat prove transport and mapping behavior only. They do not establish the Huawei receipt-to-RevenueCat-to-device flow. Real order and payment records must still be independently read after device tests.
+Restore exposed a real-device difference: Huawei omitted `purchaseDataList` for a product type with no purchases. The adapter now treats an omitted list as empty, and a regression test passes. Stage-specific errors make incomplete restores diagnosable. The fix compiles and is installed, but its final runtime restore check paused when the user switched the phone to Settings. Do not count the fix as device-verified until that check is resumed. The test app also now tracks backend readiness reactively so refresh/reconcile buttons enable correctly.
+
+An English video recording is in progress. Device connection/catalog and the purchase-result segments have been captured; payment-password entry is omitted. Final restore, restart, subscription renewal/cancellation/expiration, Huawei refund, retry/account-switching and closed-app lifecycle checks remain pending. The user must return control of the phone before automation continues.
+
+RevenueCat webhook handling is deployed with a dedicated Authorization value and HMAC secret, scoped to the sandbox provider. Events are durably queued and deduplicated, then fresh customer data is read in a retrying worker; event payloads never directly grant/revoke access. Dashboard-issued TEST returned HTTP 200. An isolated synthetic external purchase/refund also produced real signed NON_RENEWING_PURCHASE and CANCELLATION callbacks that the worker processed. Those probes are not Huawei purchases/refunds and use a separate entitlement; the probe grant was revoked afterwards.
 
 Public repository: https://github.com/Createitv/purchases-harmonyos. No RevenueCat upstream issue/PR or OHPM publication has been performed. See [test-lab.md](test-lab.md) for installation and pairing instructions.
 
 ## Evidence files
 
-- `verification/test-lab-tests.log` (129 tests)
+- `verification/review-tests.log` (139 tests)
+- `verification/physical-device-purchase.json`
+- `verification/notification-delivery.json`
+- `verification/revenuecat-business-webhook-probe.json`
 - `verification/test-lab-signed-build.log`
 - `verification/https-sandbox-check.json`
 - `verification/huawei-live-auth-probe.json`

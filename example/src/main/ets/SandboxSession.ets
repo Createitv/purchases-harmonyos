@@ -14,7 +14,7 @@ export interface SandboxConfig {
     subscriptionGroup: string;
     entitlement: string;
 }
-export interface ObservedDelivery { productID: string; state: string; updatedAt: number; acknowledgementRequired: boolean; }
+export interface ObservedDelivery { productID: string; purchaseOrderID: string; state: string; updatedAt: number; acknowledgementRequired: boolean; }
 export interface SandboxStatus {
     appUserID: string;
     environment: string;

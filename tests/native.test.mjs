@@ -77,6 +77,10 @@ test('native restore maps store error and empty continuation correctly', async (
     globalThis.harmonyIAP.queryPurchases = async () => { throw { code: 1001860001 }; };
     await assert.rejects(store.queryPurchases(1, ''), code(ErrorCode.STORE_ERROR));
 });
+test('native restore accepts Huawei empty purchase results with an omitted purchaseDataList', async () => {
+    globalThis.harmonyIAP = { queryPurchases: async () => ({}) };
+    assert.deepEqual(await new HuaweiStore({}).queryPurchases(2, ''), { receipts: [], continuationToken: '' });
+});
 test('native HTTP rejects oversized response and destroys client', async () => {
     let destroyed = false; globalThis.harmonyHTTP = { createHttp: () => ({ request: async () => ({ responseCode: 200, result: 'x'.repeat(262145) }), destroy: () => { destroyed = true; } }) };
     await assert.rejects(new BridgeBackend('https://bridge.example', async () => 'token').getSession(), code(ErrorCode.INVALID_RESPONSE)); assert(destroyed);

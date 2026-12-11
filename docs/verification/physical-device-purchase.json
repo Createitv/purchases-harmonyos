@@ -1,0 +1,35 @@
+{
+  "capturedAt": "2026-12-11T17:10:26.343Z",
+  "scope": "Physical HarmonyOS device sandbox non-consumable purchase",
+  "checks": {
+    "/v1/test-status": {
+      "http": 200,
+      "data": {
+        "appUserID": "sdk-test:physical-device",
+        "environment": "SANDBOX",
+        "deliveryCount": 1,
+        "pendingSyncCount": 0,
+        "lastObservedDelivery": {
+          "productID": "premium.lifetime",
+          "state": "active",
+          "updatedAt": 1797009014956,
+          "acknowledgementRequired": false
+        }
+      }
+    },
+    "/v1/customer": {
+      "http": 200,
+      "data": {
+        "appUserID": "sdk-test:physical-device",
+        "entitlements": [
+          {
+            "identifier": "premium",
+            "productIdentifier": "premium.lifetime",
+            "isActive": true,
+            "expirationDateMillis": null
+          }
+        ]
+      }
+    }
+  }
+}

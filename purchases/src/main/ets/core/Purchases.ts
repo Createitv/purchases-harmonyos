@@ -138,6 +138,7 @@ export class Purchases {
             await this.store.checkEnvironment();
             const receipts: string[] = [];
             let failed = false;
+            let failureStage = '';
             for (const type of [ProductType.NON_CONSUMABLE, ProductType.AUTO_RENEWABLE]) {
                 let token = '';
                 const visited: string[] = [];
@@ -156,16 +157,28 @@ export class Purchases {
                         }
                         visited.push(token);
                     } while (token);
-                } catch (_) { failed = true; }
+                } catch (failure) {
+                    failed = true;
+                    if (!failureStage) {
+                        failureStage = `Store query (${type}): ` +
+                            (failure instanceof PurchasesError ? failure.message : 'Unexpected store response.');
+                    }
+                }
             }
             let restoredCount = 0;
             for (const receipt of receipts) {
                 try { await this.syncAndFinish(receipt, session); restoredCount++; }
-                catch (_) { failed = true; }
+                catch (failure) {
+                    failed = true;
+                    if (!failureStage) {
+                        failureStage = 'Receipt synchronization: ' +
+                            (failure instanceof PurchasesError ? failure.message : 'Unexpected verification response.');
+                    }
+                }
             }
             if (failed) {
                 throw new PurchasesError(ErrorCode.RESTORE_INCOMPLETE,
-                    'Some purchases could not be restored. Retry restorePurchases.', true);
+                    'Some purchases could not be restored. ' + failureStage, true);
             }
             const info = await this.backend.getCustomerInfo();
             validateCustomerInfo(info, session.appUserID);

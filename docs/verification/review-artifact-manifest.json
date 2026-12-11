@@ -1,0 +1,17 @@
+[
+  {
+    "file": "purchases-example-sandbox-signed.hap",
+    "bytes": 176219,
+    "sha256": "c935dcac89a77877bb03e5c2e27efe941d87d116a792a59dad303d6cc0f3e573"
+  },
+  {
+    "file": "purchases-example-unsigned.hap",
+    "bytes": 133580,
+    "sha256": "6c4cbbc0d5c59cef7256d8a4034abb6bb4eed73b64979e59505b0253b2f54fca"
+  },
+  {
+    "file": "purchases-harmonyos-0.1.0.har",
+    "bytes": 8176,
+    "sha256": "776b085117d30d94315b78f4768896a32af17c9e9c140542e74c9efc562a69db"
+  }
+]

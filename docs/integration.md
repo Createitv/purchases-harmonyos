@@ -87,4 +87,12 @@ Each SDK instance allows one asynchronous operation at a time. Duplicate actions
 - Revenue reporting covers current and recent orders returned by Huawei. Full historical billing backfill is not implemented. Reconcile RevenueCat reports with Huawei statements.
 - Verified refunds are reported as full-order refunds. Partial refunds are unsupported.
 - Deployers manage pinned trust anchors. Automatic CRL/OCSP checking and root rotation services are not implemented.
-- Actual Huawei sandbox transactions and real RevenueCat writes/entitlement readback remain unverified. Production payment acceptance is incomplete.
+- A real physical-device sandbox non-consumable purchase and RevenueCat readback passed. Remaining lifecycle scenarios and production acceptance are incomplete; consult the current test report.
+
+## Incoming RevenueCat webhooks
+
+Set `REVENUECAT_APP_ID` and `REVENUECAT_WEBHOOK_AUTHORIZATION_FILE` to enable `/v1/revenuecat/notifications`. The authorization file contains the exact header value configured in RevenueCat (for example, `Bearer <random-secret>`). Enable HMAC signing in the dashboard and set `REVENUECAT_WEBHOOK_SIGNING_SECRET_FILE` to the generated secret for signature verification and five-minute replay tolerance. Keep both files private and outside source control.
+
+Filter the dashboard integration to the intended app and environment. Non-TEST events with another scope are rejected. Dashboard TEST events are authenticated and acknowledged without changing customer state. Normal events are stored before HTTP 200, deduplicated by event ID and processed by a background worker that reads current RevenueCat customer data. Failed reads remain durably queued with backoff across restarts. Transfer/alias references are read without merging or moving local Huawei purchase ownership. The app's entitlement endpoint continues to read RevenueCat directly; webhook observations are not an offline grant cache.
+
+The sandbox admin notification endpoint reports received/pending counts for operational verification. Do not confuse a successful dashboard TEST delivery with a real store lifecycle event.

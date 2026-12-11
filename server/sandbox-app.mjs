@@ -27,6 +27,12 @@ export async function createSandboxApplication(env) {
                     return reply({ service: 'purchases-harmonyos-sandbox', status: 'ready', environment: 'SANDBOX' });
                 } catch { return reply({ status: 'unavailable' }, 503); }
             }
+            if (path === '/v1/test-admin/notifications') {
+                if (!auth.isAdmin(request)) return reply({ error: 'unauthorized' }, 401);
+                if (request.method !== 'GET') return reply({ error: 'method_not_allowed' }, 405);
+                return reply({ revenueCat: bridge.revenueCatWebhooks?.status() ?? null,
+                    huawei: bridge.ledger.db.prepare('SELECT COUNT(*) AS received,SUM(CASE WHEN processed=0 THEN 1 ELSE 0 END) AS pending FROM notifications').get() });
+            }
             if (path.startsWith('/v1/test-auth/') || path.startsWith('/v1/test-admin/')) return auth.handle(request, client);
             if (path === '/v1/huawei/notifications') return bridge.acceptNotification(request);
             if (['/v1/test-config', '/v1/test-status', '/v1/test-reconcile'].includes(path)) {
@@ -49,12 +55,14 @@ export async function createSandboxApplication(env) {
                 const row = latest ? JSON.parse(latest.row) : null;
                 return reply({ appUserID: customer, environment: 'SANDBOX', deliveryCount: rows.length,
                     pendingSyncCount: rows.filter(item => !item.synced).length,
-                    lastObservedDelivery: row ? { productID: row.productID, state: row.state,
+                    revenueCatNotifications: bridge.revenueCatWebhooks?.status(customer) ?? null,
+                    lastObservedDelivery: row ? { productID: row.productID, purchaseOrderID: row.orderID, state: row.state,
                         updatedAt: row.updatedAt, acknowledgementRequired: row.shouldFinish } : null });
             }
             return bridge.handle(request);
         },
-        async process() { auth.prune(); return { notifications: await bridge.processNotifications(), reconciliation: await bridge.reconcile() }; },
+        async process() { auth.prune(); return { notifications: await bridge.processNotifications(), reconciliation: await bridge.reconcile(),
+            revenueCatNotifications: await bridge.revenueCatWebhooks?.process() }; },
         close() { bridge.ledger.close(); auth.close(); }
     };
     return application;

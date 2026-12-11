@@ -11,6 +11,7 @@ struct Index {
     @State pairingCode: string = '';
     @State status: string = 'Pair this device with the dedicated sandbox backend.';
     @State signedIn: boolean = false;
+    @State backendConnected: boolean = false;
     @State ready: boolean = false;
     @State busy: boolean = false;
     @State premium: boolean = false;
@@ -34,7 +35,7 @@ struct Index {
     }
     private record(message: string): void { this.checks = [message, ...this.checks].slice(0, 16); }
     private async pair(): Promise<void> {
-        this.busy = true; this.ready = false; this.sdk = null; this.config = null; this.products = [];
+        this.busy = true; this.ready = false; this.backendConnected = false; this.sdk = null; this.config = null; this.products = [];
         try {
             await this.session.pair(this.origin, this.pairingCode);
             this.pairingCode = ''; this.signedIn = true; this.customer = this.session.appUserID;
@@ -48,7 +49,7 @@ struct Index {
         this.customer = info.appUserID;
     }
     private async connect(): Promise<void> {
-        this.busy = true; this.ready = false; this.products = []; this.sdk = null; this.config = null;
+        this.busy = true; this.ready = false; this.backendConnected = false; this.products = []; this.sdk = null; this.config = null;
         let stage = 'Backend configuration';
         try {
             const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
@@ -60,7 +61,7 @@ struct Index {
             this.record(`PASS: application package (${bundle.name})`);
             stage = 'RevenueCat access and authenticated identity';
             const sdk = new Purchases(new HuaweiStore(context), new BridgeBackend(this.session.origin, (): Promise<string> => this.session.accessToken()));
-            this.update(await sdk.configure()); this.sdk = sdk;
+            this.update(await sdk.configure()); this.sdk = sdk; this.backendConnected = true;
             this.record('PASS: authenticated backend and live RevenueCat entitlement read');
             stage = 'Huawei IAP environment';
             await iap.queryEnvironmentStatus(context);
@@ -123,12 +124,28 @@ struct Index {
         catch (failure) { this.status = (failure as Error).message; }
         finally { this.busy = false; }
     }
+    private async requestRefund(): Promise<void> {
+        if (!this.sdk || !this.ready) { return; }
+        this.busy = true;
+        try {
+            const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+            if (!await iap.isSandboxActivated(context)) { this.ready = false; throw new Error('Refund testing requires an active Huawei sandbox.'); }
+            const state = await this.session.status();
+            const order = state.lastObservedDelivery;
+            if (!order?.purchaseOrderID) { throw new Error('No verified order is available for this test account.'); }
+            this.record(`Opening Huawei refund request for ${order.productID}`);
+            await iap.createRefundRequest(context, order.purchaseOrderID);
+            this.status = 'Refund request closed. Reconcile with Huawei to check its actual outcome.';
+            this.update(await this.sdk.getCustomerInfo()); await this.refreshStatus();
+        } catch (failure) { this.status = (failure as Error).message; }
+        finally { this.busy = false; }
+    }
     private async logOut(): Promise<void> {
         this.busy = true;
         try { this.sdk?.logOut(); await this.session.logOut(); this.status = 'Sandbox session revoked. Pair again to switch accounts.'; }
         catch (failure) { this.status = (failure as Error).message; }
         finally {
-            this.signedIn = false; this.ready = false; this.sdk = null; this.config = null;
+            this.signedIn = false; this.ready = false; this.backendConnected = false; this.sdk = null; this.config = null;
             this.customer = ''; this.premium = false; this.products = []; this.busy = false;
         }
     }
@@ -153,10 +170,11 @@ struct Index {
                             .onClick(() => { this.buy(product); }).id(`buy-${product.id}`)
                     }, (product: StoreProduct): string => product.id)
                     Button('Restore purchases').enabled(this.ready && !this.busy).onClick(() => { this.restore(); }).id('restore-purchases')
-                    Button('Refresh entitlements').enabled(this.sdk !== null && !this.busy).onClick(() => { this.refresh(false); })
-                    Button('Reconcile with Huawei').enabled(this.sdk !== null && !this.busy).onClick(() => { this.refresh(true); })
+                    Button('Refresh entitlements').enabled(this.backendConnected && !this.busy).onClick(() => { this.refresh(false); })
+                    Button('Reconcile with Huawei').enabled(this.backendConnected && !this.busy).onClick(() => { this.refresh(true); })
                     Button('Manage subscriptions').enabled(this.ready && !this.busy && (this.config?.subscriptionGroup.length ?? 0) > 0)
                         .onClick(() => { this.manage(); })
+                    Button('Request sandbox refund').enabled(this.ready && !this.busy).onClick(() => { this.requestRefund(); })
                     Button('Sign out / switch tester').enabled(!this.busy).onClick(() => { this.logOut(); })
                 }
                 Text('Test results').fontSize(18).fontWeight(FontWeight.Bold).width('100%')

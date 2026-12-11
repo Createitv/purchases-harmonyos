@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-11T17:25:32.990Z",
+  "scope": "Synthetic sandbox purchase and refund sent to real RevenueCat; actual signed RevenueCat webhook delivery; NOT a Huawei purchase/refund",
+  "revenueCat": {
+    "received": 4,
+    "pending": 0,
+    "latest": {
+      "id": "FC8DC9F1-AA34-4FDC-9676-48C039FAA024",
+      "type": "CANCELLATION",
+      "receivedAt": 1797009873240,
+      "processed": true
+    }
+  },
+  "huawei": {
+    "received": 1,
+    "pending": 0
+  }
+}

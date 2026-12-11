@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-11T17:20:39.352Z",
+  "revenueCat": {
+    "received": 2,
+    "pending": 0,
+    "latest": {
+      "id": "E226CCDA-F2AC-4AD9-94DD-F48B7566F2B5",
+      "type": "TEST",
+      "receivedAt": 1797009628052,
+      "processed": true
+    }
+  },
+  "huawei": {
+    "received": 1,
+    "pending": 0
+  }
+}

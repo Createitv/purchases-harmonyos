@@ -49,6 +49,8 @@ export class PurchasesBridge {
     }
     async handle(request) {
         const path = new URL(request.url).pathname;
+        if (path === '/v1/revenuecat/notifications') return this.revenueCatWebhooks
+            ? this.revenueCatWebhooks.handle(request) : json({ error: 'webhook_not_configured' }, 503);
         if (!['/v1/session', '/v1/customer', '/v1/receipts'].includes(path)) return json({ error: 'not_found' }, 404);
         const method = path === '/v1/receipts' ? 'POST' : 'GET';
         if (request.method !== method) return json({ error: 'method_not_allowed' }, 405);

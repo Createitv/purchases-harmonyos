@@ -38,6 +38,13 @@ http {
         { name: 'HUAWEI_SUBSCRIPTION_GROUP', value: config.subscriptionGroup ?? '' },
         { name: 'REVENUECAT_ENTITLEMENT', value: 'premium' },
         { name: 'HUAWEI_CREDENTIALS_VERIFIED', value: config.iapCredentialsVerified === true ? 'true' : 'false' },
+        ...(config.revenueCatWebhookAuthorizationFile ? [
+            { name: 'REVENUECAT_APP_ID', value: config.revenueCatAppID },
+            { name: 'REVENUECAT_WEBHOOK_AUTHORIZATION_FILE', value: runtimeFile('revenuecat-webhook-authorization') }
+        ] : []),
+        ...(config.revenueCatWebhookSigningSecretFile ? [
+            { name: 'REVENUECAT_WEBHOOK_SIGNING_SECRET_FILE', value: runtimeFile('revenuecat-webhook-signing') }
+        ] : []),
         { name: 'DATABASE_PATH', value: '/data/deliveries.db' }, { name: 'PORT', value: '8787' },
         { name: 'NODE_OPTIONS', value: '--max-old-space-size=256' },
         ...[['REVENUECAT_EXTERNAL_SECRET_KEY', 'revenuecat-secret'], ['REVENUECAT_PUBLIC_API_KEY', 'revenuecat-public']]
@@ -53,7 +60,10 @@ http {
             accessModes: ['ReadWriteOnce'], resources: { requests: { storage: '1Gi' } } } },
         { apiVersion: 'v1', kind: 'Service', metadata: meta(''), spec: { selector: { app: name }, ports: [{ name: 'http', port: 8080, targetPort: 8080 }] } },
         { apiVersion: 'apps/v1', kind: 'Deployment', metadata: meta(''), spec: { replicas: 1, strategy: { type: 'Recreate' },
-            selector: { matchLabels: { app: name } }, template: { metadata: { labels, annotations: { 'purchases-harmonyos/source-sha256': digest } },
+            selector: { matchLabels: { app: name } }, template: { metadata: { labels, annotations: {
+                'purchases-harmonyos/source-sha256': digest,
+                'purchases-harmonyos/products-sha256': createHash('sha256').update(JSON.stringify(config.products)).digest('hex')
+            } },
                 spec: { securityContext: { fsGroup: 1000 }, automountServiceAccountToken: false, terminationGracePeriodSeconds: 45,
                     initContainers: [{ name: 'prepare', image: 'node:22.22.1-bookworm-slim', command: ['sh', '-c',
                         'tar -xzf /source/source.tgz -C /app && npm ci --prefix /app --ignore-scripts --omit=dev --no-audit --no-fund'],
@@ -113,7 +123,9 @@ async function run() {
         labels: { app: config.name, 'app.kubernetes.io/part-of': 'purchases-harmonyos' } }, data: {
             'huawei-key.pem': bytes(config.privateKeyFile), 'huawei-root.pem': bytes(config.trustedRootFile),
             'binding.secret': bytes(config.bindingSecretFile), 'admin-token': bytes(config.adminTokenFile),
-            'revenuecat-secret': bytes(config.revenueCatSecretFile), 'revenuecat-public': bytes(config.revenueCatPublicFile)
+            'revenuecat-secret': bytes(config.revenueCatSecretFile), 'revenuecat-public': bytes(config.revenueCatPublicFile),
+            ...(config.revenueCatWebhookAuthorizationFile ? { 'revenuecat-webhook-authorization': bytes(config.revenueCatWebhookAuthorizationFile) } : {}),
+            ...(config.revenueCatWebhookSigningSecretFile ? { 'revenuecat-webhook-signing': bytes(config.revenueCatWebhookSigningSecretFile) } : {})
         } };
     async function upsert(body) {
         const kind = body.kind; const api = kind === 'Deployment' ? apps : kind === 'Ingress' ? networking : core;
@@ -133,6 +145,9 @@ async function run() {
         console.log(JSON.stringify({ applied: kind, name: body.metadata.name }));
     }
     await upsert(runtime);
+    // Process credentials are loaded at startup. Rotate pods when secret files change too.
+    resources.find(resource => resource.kind === 'Deployment').spec.template.metadata.annotations['purchases-harmonyos/runtime-sha256'] =
+        createHash('sha256').update(JSON.stringify(runtime.data)).digest('hex');
     for (const resource of resources) await upsert(resource);
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

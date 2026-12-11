@@ -53,7 +53,8 @@ export class HuaweiStore implements StoreAdapter {
         try {
             const result: iap.QueryPurchaseResult = await iap.queryPurchases(this.context, { productType: storeType(type),
                 queryType: iap.PurchaseQueryType.ALL, continuationToken: continuationToken || undefined });
-            return { receipts: result.purchaseDataList, continuationToken: result.continuationToken ?? '' };
+            // On a real device Huawei omits this field when the account has no purchases of the requested type.
+            return { receipts: result.purchaseDataList ?? [], continuationToken: result.continuationToken ?? '' };
         } catch (failure) { throw storeError(failure as BusinessError); }
     }
     async finish(delivery: Delivery): Promise<void> {
