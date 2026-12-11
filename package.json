@@ -14,7 +14,9 @@
     "pack:server": "npm pack ./server --pack-destination artifacts",
     "test:live": "node scripts/live-check.mjs",
     "build:example": "bash scripts/build-example.sh",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "serve:sandbox": "node scripts/serve-sandbox.mjs",
+    "pair:device": "node scripts/pair-device.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.3"

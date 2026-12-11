@@ -14,5 +14,11 @@ cp "$SOURCE_ROOT/artifacts/purchases-harmonyos-0.1.0.har" ./purchases-harmonyos.
 # The local build copy is disposable; invalidate only its consumer dependency cache.
 rm -rf example/oh_modules example/oh-package-lock.json5
 "$DEVECO_ROOT/tools/ohpm/bin/ohpm" install --all
+if [[ -n "${HARMONY_SANDBOX_BUILD_CONFIG:-}" ]]; then
+    node "$SOURCE_ROOT/scripts/configure-sandbox-build.mjs" "$BUILD_ROOT" "$HARMONY_SANDBOX_BUILD_CONFIG"
+fi
 "$DEVECO_ROOT/tools/hvigor/bin/hvigorw" --mode module -p module=example@default -p product=default assembleHap --no-daemon
 cp example/build/default/outputs/default/example-default-unsigned.hap "$SOURCE_ROOT/artifacts/purchases-example-unsigned.hap"
+if [[ -n "${HARMONY_SANDBOX_BUILD_CONFIG:-}" ]]; then
+    cp example/build/default/outputs/default/example-default-signed.hap "$SOURCE_ROOT/artifacts/purchases-example-sandbox-signed.hap"
+fi

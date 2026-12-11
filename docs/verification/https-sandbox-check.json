@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-11T16:00:07.018Z",
+  "scope": "Real public HTTPS sandbox deployment and real RevenueCat customer API; no Huawei purchase",
+  "checks": {
+    "/v1/session": {
+      "http": 200,
+      "environment": "SANDBOX"
+    },
+    "/v1/customer": {
+      "http": 200,
+      "matchingCustomer": true,
+      "entitlementCount": 0
+    },
+    "/v1/test-config": {
+      "http": 200,
+      "iapCredentialsVerified": true,
+      "products": [
+        {
+          "id": "premium.monthly",
+          "type": 2
+        },
+        {
+          "id": "premium.annual",
+          "type": 2
+        },
+        {
+          "id": "premium.lifetime",
+          "type": 1
+        }
+      ],
+      "subscriptionGroupConfigured": true
+    },
+    "/v1/test-status": {
+      "http": 200,
+      "environment": "SANDBOX"
+    },
+    "reconcile": 200,
+    "logout": 200,
+    "revokedSession": 401
+  }
+}

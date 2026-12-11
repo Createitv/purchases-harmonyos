@@ -1,0 +1,15 @@
+{
+  "scope": "Actual RevenueCatClient transport; synthetic sandbox status; NOT a Huawei purchase",
+  "environment": "sandbox",
+  "checks": [
+    {
+      "name": "Verified live grant readback",
+      "result": "PASS"
+    },
+    {
+      "name": "Verified live refund readback",
+      "result": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

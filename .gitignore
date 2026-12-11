@@ -18,3 +18,8 @@ local.properties
 *.key
 *.pem
 !tests/fixtures/*.pem
+
+.private/
+*.sessions
+*.sessions-shm
+*.sessions-wal

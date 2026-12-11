@@ -16,7 +16,8 @@ A native HarmonyOS IAP SDK and RevenueCat external purchases bridge. Community p
 - Sandbox/production separation and mappings for expiration, billing retry, cancellation, refunds, and revocation.
 - SQLite delivery records, retryable synchronization, signed notification processing, and periodic reconciliation.
 - Verified payment and full-refund reporting with stable identifiers for deduplication.
-- A compilable HarmonyOS sample, automated tests, and GitHub Actions configuration.
+- An English sandbox test app with one-time device pairing, live connection checks, purchase/restore controls, and delivery diagnostics.
+- Automated tests and GitHub Actions configuration.
 
 Your application needs its own authentication system and backend. This preview does not support consumables, non-renewing subscriptions, anonymous purchases or automatic account merging, a native RevenueCat Huawei store integration, RevenueCatUI / Paywalls, Customer Center, Offerings, or offline entitlement grants. Its API is not identical to the official iOS/Android SDKs.
 
@@ -76,6 +77,7 @@ const premium = Purchases.hasActiveEntitlement(purchase.customerInfo, 'premium')
 | `docs/integration.md` | Real-service configuration, deployment, and API usage |
 | `docs/distribution.md` | OHPM, npm, and GitHub distribution roles and release prerequisites |
 | `docs/testing.md` | Automated and real sandbox validation procedures |
+| `docs/test-lab.md` | Signed sandbox app, private deployment configuration, pairing, and device acceptance checklist |
 | `docs/test-report.md` | Recorded execution results and unverified items |
 | `docs/upstream-proposal.md` | Draft English proposal to RevenueCat; not submitted |
 
@@ -84,6 +86,8 @@ const premium = Purchases.hasActiveEntitlement(purchase.customerInfo, 'premium')
 Provide your Huawei IAP application, matching package name and signing configuration, available sandbox products, a sandbox test account, and the RevenueCat External Billing Provider's keys, products, and entitlement mappings. Configure the bridge using the [integration guide](docs/integration.md), then update `example/src/main/ets/Config.ets` and test on a physical device.
 
 **Automated tests simulate Huawei and RevenueCat services and generate real ES256 signatures using temporary test certificates. Compilation and automated tests do not establish successful Huawei sandbox transactions, actual RevenueCat entitlement synchronization, or store approval.**
+
+An independent HTTPS sandbox bridge and dedicated Huawei/RevenueCat applications have now been configured. Live RevenueCat transport probes verify entitlement grants, refunds, cancellation, billing retry, recovery, and expiration using explicitly synthetic sandbox events. Huawei server authentication has passed a read-only positive/negative signature comparison. The signed test HAP compiles successfully. **Physical-device transactions and Huawei notification delivery are still pending; this is not an end-to-end payment acceptance result.** See the [current validation report](docs/test-report.md).
 
 ## Official references
 

@@ -45,6 +45,9 @@ export class DeliveryLedger {
     deliveries(limit = 100) {
         return this.db.prepare('SELECT * FROM deliveries ORDER BY synced,version LIMIT ?').all(limit);
     }
+    deliveriesForCustomer(customer, limit = 100) {
+        return this.db.prepare('SELECT * FROM deliveries WHERE customer=? ORDER BY synced,version LIMIT ?').all(customer, limit);
+    }
     byNotification(token, subscription) {
         return this.deliveries(100000).find(item => {
             const row = JSON.parse(item.row);

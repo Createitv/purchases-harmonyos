@@ -1,0 +1,14 @@
+{
+  "scope": "Read-only authentication probe using a deliberately invalid purchase token; NOT a verified Huawei purchase",
+  "validSignature": {
+    "http": 200,
+    "responseCode": "1001880006",
+    "responseMessage": "paymentToken invalid."
+  },
+  "invalidSignatureControl": {
+    "http": 401,
+    "responseCode": "1001880006",
+    "responseMessage": "JWT verification failed!"
+  },
+  "status": "AUTHENTICATION_ACCEPTED_ORDER_NOT_TESTED"
+}

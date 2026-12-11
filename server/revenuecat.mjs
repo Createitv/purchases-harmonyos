@@ -16,6 +16,9 @@ export function externalPurchase(row, customerID) {
     if (row.productType === 1) {
         if (!['active', 'revoked'].includes(row.state)) throw Error('Invalid one-time status');
         return { purchase: { ...common, object: 'external_purchase', source_purchase_identifier: prefix + row.orderID,
+            // The live External Purchases API matches one-time updates using the original purchase timestamp.
+            // A later observation timestamp is accepted but does not revoke the original entitlement.
+            updated_at: iso(row.purchasedAt),
             status: row.state === 'revoked' ? 'refunded' : 'owned' } };
     }
     if (row.productType !== 2 || !identifier(row.subscriptionID) || row.expiresAt < row.purchasedAt) throw Error('Invalid subscription identity');

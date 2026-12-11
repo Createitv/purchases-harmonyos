@@ -1,0 +1,35 @@
+{
+  "scope": "Synthetic sandbox subscription status sent to real RevenueCatClient; NOT a Huawei purchase",
+  "checks": [
+    {
+      "name": "grant",
+      "expectedActive": true,
+      "observedActive": true,
+      "result": "PASS"
+    },
+    {
+      "name": "cancellation_retains_current_access",
+      "expectedActive": true,
+      "observedActive": true,
+      "result": "PASS"
+    },
+    {
+      "name": "billing_retry_denies_access",
+      "expectedActive": false,
+      "observedActive": false,
+      "result": "PASS"
+    },
+    {
+      "name": "recovery",
+      "expectedActive": true,
+      "observedActive": true,
+      "result": "PASS"
+    },
+    {
+      "name": "expiration",
+      "expectedActive": false,
+      "observedActive": false,
+      "result": "PASS"
+    }
+  ]
+}

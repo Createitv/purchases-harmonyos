@@ -144,3 +144,14 @@ test('invalid key configuration and malformed RC customer data are rejected', as
     const client = new RevenueCatClient({ externalSecretKey: 's', publicAPIKey: 'p', fetchImpl: async () => Response.json({ subscriber: { entitlements: { premium: { product_identifier: 'p', expires_date: 'invalid' } } } }) });
     await assert.rejects(client.customer('alice'));
 });
+test('one-time refund uses the original purchase timestamp required by the live external API', async () => {
+    const f = setup(); try {
+        f.setCurrent({ ...f.initial, revocationTime: f.time });
+        const row = await f.verifier.verifyReceipt(f.receipt, f.bridge.binding('alice'));
+        row.updatedAt = f.time + 60000;
+        const payload = externalPurchase(row, 'alice').purchase;
+        assert.equal(payload.status, 'refunded');
+        assert.equal(payload.updated_at, new Date(row.purchasedAt).toISOString());
+        assert.notEqual(payload.updated_at, new Date(row.updatedAt).toISOString());
+    } finally { f.close(); }
+});
