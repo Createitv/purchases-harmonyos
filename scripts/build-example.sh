@@ -10,7 +10,7 @@ export JAVA_HOME="$DEVECO_ROOT/jbr/Contents/Home"
 export PATH="$DEVECO_ROOT/tools/node/bin:$JAVA_HOME/bin:$PATH"
 cd "$BUILD_ROOT"
 cp "$SOURCE_ROOT/artifacts/purchases-harmonyos-0.1.0.har" ./purchases-harmonyos.har
-"$DEVECO_ROOT/tools/node/bin/node" --input-type=module -e 'import fs from "node:fs";const p="example/oh-package.json5";const v=JSON.parse(fs.readFileSync(p,"utf8"));v.dependencies["@community/purchases-harmonyos"]="file:../purchases-harmonyos.har";fs.writeFileSync(p,JSON.stringify(v,null,2));'
+"$DEVECO_ROOT/tools/node/bin/node" --input-type=module -e 'import fs from "node:fs";const p="example/oh-package.json5";const v=JSON.parse(fs.readFileSync(p,"utf8"));v.dependencies["purchases-harmonyos"]="file:../purchases-harmonyos.har";fs.writeFileSync(p,JSON.stringify(v,null,2));'
 # The local build copy is disposable; invalidate only its consumer dependency cache.
 rm -rf example/oh_modules example/oh-package-lock.json5
 "$DEVECO_ROOT/tools/ohpm/bin/ohpm" install --all

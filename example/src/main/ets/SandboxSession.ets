@@ -1,7 +1,7 @@
 import { common } from '@kit.AbilityKit';
 import { preferences } from '@kit.ArkData';
 import { http } from '@kit.NetworkKit';
-import { ProductRequest, ProductType } from '@community/purchases-harmonyos';
+import { ProductRequest, ProductType } from 'purchases-harmonyos';
 
 interface PairRequest { code: string; }
 interface PairResponse { accessToken: string; expiresAt: number; appUserID: string; }

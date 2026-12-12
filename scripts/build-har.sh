@@ -12,6 +12,6 @@ export JAVA_HOME="$DEVECO_ROOT/jbr/Contents/Home"
 export PATH="$DEVECO_ROOT/tools/node/bin:$JAVA_HOME/bin:$PATH"
 mkdir -p artifacts
 "$DEVECO_ROOT/tools/ohpm/bin/ohpm" install --all
-"$DEVECO_ROOT/tools/hvigor/bin/hvigorw" --mode module -p module=purchases@default -p product=default assembleHar --no-daemon
+"$DEVECO_ROOT/tools/hvigor/bin/hvigorw" --mode module -p module=purchases@default -p product=default -p buildMode=release assembleHar --no-daemon
 mkdir -p "$SOURCE_ROOT/artifacts"
 cp purchases/build/default/outputs/default/purchases.har "$SOURCE_ROOT/artifacts/purchases-harmonyos-0.1.0.har"

@@ -42,7 +42,7 @@ Add the HAR as a file dependency in your HarmonyOS project. For a source depende
 ```json
 {
   "dependencies": {
-    "@community/purchases-harmonyos": "file:../purchases-harmonyos-0.1.0.har"
+    "purchases-harmonyos": "file:../purchases-harmonyos-0.1.0.har"
   }
 }
 ```
@@ -50,7 +50,7 @@ Add the HAR as a file dependency in your HarmonyOS project. For a source depende
 Declare `ohos.permission.INTERNET` in the host application. Initialize after signing in:
 
 ```typescript
-import { Purchases, HuaweiStore, BridgeBackend, ProductType } from '@community/purchases-harmonyos';
+import { Purchases, HuaweiStore, BridgeBackend, ProductType } from 'purchases-harmonyos';
 
 const sdk = new Purchases(
     new HuaweiStore(context),

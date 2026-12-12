@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-12-12T04:25:45.867433+00:00",
+  "package": "purchases-harmonyos",
+  "version": "0.1.0",
+  "publisher": "Createitv",
+  "registry": "https://ohpm.openharmony.cn/ohpm/",
+  "harSHA256": "04a5ee48ddbafb12e894c0bf04e2c404d3fdd4fb5c5d0df8900e53f0feadf41e",
+  "harBytes": 8567,
+  "buildMode": "release",
+  "compatibleSdkType": "HarmonyOS",
+  "compatibleSdkVersion": 24,
+  "prepublish": "Passed; open-source content warning expected for this MIT source library",
+  "consumerBuild": "Passed using the packaged HAR with its final registry name",
+  "automatedTests": {
+    "passed": 141,
+    "failed": 0,
+    "skipped": 0
+  },
+  "publicationStatus": "Prepared for OHPM submission; registry approval/availability not yet asserted"
+}

@@ -4,24 +4,28 @@ Unofficial community preview **0.1.0** for Huawei IAP Kit with a RevenueCat exte
 
 ## Installation
 
-Build a HAR from the [source repository](https://github.com/Createitv/purchases-harmonyos) with `npm run build:har`, then add it as a local file dependency:
+Install the registry package after its OHPM review is approved:
+
+```sh
+ohpm install purchases-harmonyos@0.1.0
+```
+
+You can also build or download the HAR from the [source and review release](https://github.com/Createitv/purchases-harmonyos/releases) and use a local dependency:
 
 ```json
 {
   "dependencies": {
-    "@community/purchases-harmonyos": "file:../purchases-harmonyos-0.1.0.har"
+    "purchases-harmonyos": "file:../purchases-harmonyos-0.1.0.har"
   }
 }
 ```
-
-The package is not published to OHPM yet. `@community` is the current development placeholder scope.
 
 ## Usage
 
 Declare `ohos.permission.INTERNET` in your application and initialize after signing in:
 
 ```typescript
-import { Purchases, HuaweiStore, BridgeBackend, ProductType } from '@community/purchases-harmonyos';
+import { Purchases, HuaweiStore, BridgeBackend, ProductType } from 'purchases-harmonyos';
 
 const sdk = new Purchases(
     new HuaweiStore(context),
@@ -41,6 +45,6 @@ Supply your `UIAbilityContext`, authenticated application session, and deployed 
 
 Non-consumables, auto-renewable subscriptions, product queries, verified purchases, restore, acknowledgement recovery, entitlement listeners, and Huawei subscription management. Identity comes from your authenticated bridge; anonymous purchases and automatic account transfer are unsupported.
 
-Compilation has been verified with HarmonyOS 6.1.1(24). Real Huawei sandbox payments and actual RevenueCat entitlement synchronization remain unverified. See the repository's [integration guide](https://github.com/Createitv/purchases-harmonyos/blob/main/docs/integration.md) and [validation report](https://github.com/Createitv/purchases-harmonyos/blob/main/docs/test-report.md).
+Compilation has been verified with HarmonyOS 6.1.1(24). Real Huawei sandbox lifetime purchase/refund and monthly purchase, restore, renewal, cancellation and expiration have passed, including background processing with the app closed and dedicated-backend outage/retry. The bridge expiration mapping was corrected and repeated expired receipts remained inactive. Annual purchase, Huawei billing retry and subscription refunds have not been exercised on hardware. See the repository's [integration guide](https://github.com/Createitv/purchases-harmonyos/blob/main/docs/integration.md) and [validation report](https://github.com/Createitv/purchases-harmonyos/blob/main/docs/test-report.md).
 
 MIT License.

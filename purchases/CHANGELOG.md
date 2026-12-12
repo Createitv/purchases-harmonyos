@@ -1,7 +1,13 @@
 # Changelog
 
-## 0.1.0 — 2026-12-11
+## 0.1.0 — 2026-12-12
 
-Initial community preview: HarmonyOS IAP client, authenticated Huawei/RevenueCat bridge, durable delivery and notification reconciliation, sample application, automated tests and contribution proposal.
+Initial unofficial community preview, published by Createitv as `purchases-harmonyos`:
 
-Real store sandbox validation and official RevenueCat acceptance remain pending.
+- HarmonyOS IAP client, authenticated Huawei/RevenueCat bridge and durable delivery/notification reconciliation.
+- Paginated restore, acknowledgement recovery, authenticated account ownership and subscription management.
+- Verified real sandbox lifetime purchase/refund and monthly purchase/restore/renewal/cancellation/expiration.
+- Fixed native empty restore history and inactive subscription virtual-calendar expiry mapping.
+- Verified expired/refunded receipt replay, account rejection and backend outage/retry; 141 automated tests pass.
+
+The annual product has catalog coverage. Billing retry/recovery and subscription refund have automated/provider transport coverage, not real Huawei lifecycle evidence. Official RevenueCat acceptance and production certification are not claimed.

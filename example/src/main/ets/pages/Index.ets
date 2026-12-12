@@ -1,6 +1,6 @@
 import { common, bundleManager } from '@kit.AbilityKit';
 import { iap } from '@kit.IAPKit';
-import { Purchases, BridgeBackend, HuaweiStore, StoreProduct, CustomerInfo } from '@community/purchases-harmonyos';
+import { Purchases, BridgeBackend, HuaweiStore, StoreProduct, CustomerInfo } from 'purchases-harmonyos';
 import { BRIDGE_ORIGIN } from '../Config';
 import { SandboxSession, SandboxConfig } from '../SandboxSession';
 
