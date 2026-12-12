@@ -112,3 +112,7 @@ Real device acceptance covers lifetime purchase and refund, monthly purchase/res
 ### Device outage recovery
 
 Only the dedicated sandbox deployment was scaled to zero and automatically restored to one replica after 45 seconds; the persistent volume was preserved. The native restore action reported receipt synchronization HTTP 503 and retained INACTIVE access. After HTTP readiness returned, retrying native restore processed one unique receipt successfully and kept access inactive. Delivery count remained three, with no pending synchronization; Huawei and RevenueCat notification queues were empty. This also exercised session and delivery persistence across backend replacement. See `verification/physical-device-outage-recovery.json`.
+
+## Submitted review candidate
+
+Implementation `5156034795c42a76fdfdc461f0bda2aad113441e` passed [GitHub Actions on Node 22 and 24](https://github.com/Createitv/purchases-harmonyos/actions/runs/48928658500), including 141 automated tests. The [community review release](https://github.com/Createitv/purchases-harmonyos/releases/tag/v0.1.0-community.1) contains the final 154-second English video and its checksums. The public video was downloaded without authentication and matched the exported SHA-256. RevenueCat Support ticket #91253 was independently read back with status Waiting on support; see [the submitted message](upstream-proposal.md). Official acceptance is pending.

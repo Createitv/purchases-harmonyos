@@ -102,3 +102,7 @@ An independent HTTPS sandbox bridge and dedicated Huawei/RevenueCat applications
 - [Huawei order data model](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/iap-server-data-model)
 
 MIT License. Third-party dependencies retain their respective licenses.
+
+## Community review materials
+
+The [0.1.0 community preview release](https://github.com/Createitv/purchases-harmonyos/releases/tag/v0.1.0-community.1) includes the HAR, unsigned sample HAP and a 2:34 English physical-device walkthrough. [RevenueCat Support submission #91253](docs/upstream-proposal.md) is waiting on support; no official acceptance or endorsement has been received.

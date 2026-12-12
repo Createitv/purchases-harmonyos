@@ -1,0 +1,17 @@
+{
+  "ticketID": 91253,
+  "title": "Community HarmonyOS / ArkTS SDK",
+  "status": "Waiting on support",
+  "storedMessageMatches": true,
+  "reviewVideoLinkPresent": true,
+  "recordedAt": "2026-12-12T04:12:15.650452+00:00",
+  "ticketURL": "https://app.revenuecat.com/settings/support/tickets/91253",
+  "channel": "RevenueCat official Support form",
+  "confirmation": "Your message has been sent. We'll get back to you as soon as possible.",
+  "submittedCommit": "5156034795c42a76fdfdc461f0bda2aad113441e",
+  "reviewRelease": "https://github.com/Createitv/purchases-harmonyos/releases/tag/v0.1.0-community.1",
+  "sourceCI": "https://github.com/Createitv/purchases-harmonyos/actions/runs/48928658500",
+  "publicVideoSHA256": "116fab1a35919b774c49207272d6d26479a4450abeb9590bc8c6adeafb3edfbc",
+  "publicDownloadVerified": true,
+  "officialAcceptance": "Pending; submission confirmation is not endorsement."
+}
