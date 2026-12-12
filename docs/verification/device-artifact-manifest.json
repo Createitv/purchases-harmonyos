@@ -1,0 +1,25 @@
+{
+  "commit": "6eaa844ed770cc6cfb2dba1e93dee5f4663324fd",
+  "ci": "https://github.com/Createitv/purchases-harmonyos/actions/runs/48926631932",
+  "scope": "Packaged HAR consumer build; signed app installed for real monthly purchase and lifecycle checks",
+  "artifacts": [
+    {
+      "name": "purchases-harmonyos-0.1.0.har",
+      "sha256": "6910cf9155687b72bbc742f135c3491c4b9b240fea9fc91baabf117320ddb6f0",
+      "bytes": 8176,
+      "publish": true
+    },
+    {
+      "name": "purchases-example-unsigned.hap",
+      "sha256": "536d98a4a6d05ec834f5fb2b2d9d8730001c9bdaf451d302bad61025000fc11d",
+      "bytes": 133762,
+      "publish": true
+    },
+    {
+      "name": "purchases-example-sandbox-signed.hap",
+      "sha256": "a73674060cfb84fed9fd06a718b51e7e62954e63058ac06803ac23c6f7d3a2c5",
+      "bytes": 176156,
+      "publish": false
+    }
+  ]
+}

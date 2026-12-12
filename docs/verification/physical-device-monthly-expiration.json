@@ -1,0 +1,64 @@
+{
+  "scope": "Real Huawei monthly expiration after cancellation, with the app force-stopped",
+  "observedAtMillis": 1797047764704,
+  "providerState": "expired",
+  "providerAutoRenewal": "will_not_renew",
+  "customer": {
+    "appUserID": "sdk-test:physical-device",
+    "entitlements": [
+      {
+        "identifier": "premium",
+        "productIdentifier": "premium.monthly",
+        "isActive": false,
+        "expirationDateMillis": 1797047772000
+      }
+    ]
+  },
+  "notifications": {
+    "received": 7,
+    "pending": 0,
+    "latest": {
+      "id": "694B1363-AC12-49B2-8C04-039EFC323058",
+      "type": "EXPIRATION",
+      "receivedAt": 1797047758494,
+      "processed": true
+    }
+  },
+  "clientReconciliationRequired": false,
+  "stabilityAcceptance": "Passed after clamping inactive subscription periods to the authoritative observation time when Huawei sandbox expiry lies in the future.",
+  "repeatDeliveryVerification": {
+    "fixedMapping": true,
+    "checks": [
+      {
+        "at": "2026-12-12T04:00:05.707Z",
+        "http": 200,
+        "responseActive": false,
+        "readbackActive": false,
+        "acknowledgementRequired": false
+      },
+      {
+        "at": "2026-12-12T04:00:14.195Z",
+        "http": 200,
+        "responseActive": false,
+        "readbackActive": false,
+        "acknowledgementRequired": false
+      },
+      {
+        "at": "2026-12-12T04:00:22.465Z",
+        "http": 200,
+        "responseActive": false,
+        "readbackActive": false,
+        "acknowledgementRequired": false
+      },
+      {
+        "at": "2026-12-12T04:00:30.575Z",
+        "http": 200,
+        "responseActive": false,
+        "readbackActive": false,
+        "acknowledgementRequired": false
+      }
+    ]
+  },
+  "nativeRefresh": "Premium access: INACTIVE",
+  "dashboard": "Inactive / expired"
+}

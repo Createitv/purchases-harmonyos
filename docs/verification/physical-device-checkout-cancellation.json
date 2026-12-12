@@ -1,0 +1,8 @@
+{
+  "scope": "Native Huawei sandbox lifetime checkout abandoned before payment authorization",
+  "nativeStatus": "The purchase was cancelled.",
+  "deliveryCountBefore": 3,
+  "deliveryCountAfter": 3,
+  "paymentPasswordEntered": false,
+  "newPurchaseDelivered": false
+}

@@ -26,4 +26,4 @@ Sources:
 
 ## Submission gate
 
-Do not describe a pending, skipped, synthetic or failed device scenario as a passing end-to-end test. Fix the observed restore failure and complete the agreed device lifecycle acceptance before sending a readiness claim. Ask RevenueCat to confirm the supported integration route and any additional requirements; passing local tests cannot guarantee acceptance or official Huawei store support.
+Do not describe a pending, skipped, synthetic or failed device scenario as a passing end-to-end test. Keep each physical-device result tied to its installed artifact and server revision, and preserve the coverage limitations in the validation report. Ask RevenueCat to confirm the supported integration route and any additional requirements; passing local tests cannot guarantee acceptance or official Huawei store support.

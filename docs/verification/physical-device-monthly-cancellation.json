@@ -1,0 +1,29 @@
+{
+  "scope": "Real Huawei monthly cancellation after first renewal; current-period entitlement remains active",
+  "providerState": "active",
+  "providerAutoRenewal": "will_not_renew",
+  "providerPeriodStartMillis": 1797047434705,
+  "providerExpiresAtMillis": 1811990364701,
+  "customer": {
+    "appUserID": "sdk-test:physical-device",
+    "entitlements": [
+      {
+        "identifier": "premium",
+        "productIdentifier": "premium.monthly",
+        "isActive": true,
+        "expirationDateMillis": 1811990364000
+      }
+    ]
+  },
+  "notifications": {
+    "received": 6,
+    "pending": 0,
+    "latest": {
+      "id": "0D346672-2508-47D1-B461-19C43E1145CA",
+      "type": "CANCELLATION",
+      "receivedAt": 1797047530303,
+      "processed": true
+    }
+  },
+  "pendingSyncCount": 0
+}

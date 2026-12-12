@@ -1,0 +1,38 @@
+{
+  "nativeFailure": [
+    "Some purchases could not be restored. Receipt synchronization: Purchase bridge HTTP 503.",
+    "Premium access: INACTIVE"
+  ],
+  "backendHTTP": 503,
+  "timing": {
+    "scope": "Dedicated sandbox backend outage, automatically restored; no production resources or database records changed",
+    "started": "2026-12-12T04:00:54.373Z",
+    "restoredReplicaCountAt": "2026-12-12T04:01:40.257Z"
+  },
+  "recovery": {
+    "backendHTTP": 200,
+    "nativeStatus": "Restore complete: 1 unique receipts.",
+    "premium": "INACTIVE",
+    "deliveryCount": 3,
+    "pendingSyncCount": 0,
+    "customer": {
+      "appUserID": "sdk-test:physical-device",
+      "entitlements": [
+        {
+          "identifier": "premium",
+          "productIdentifier": "premium.monthly",
+          "isActive": false,
+          "expirationDateMillis": 1797048200000
+        }
+      ]
+    },
+    "readyAt": "2026-12-12T04:02:08.559Z"
+  },
+  "notificationQueues": {
+    "huawei": {
+      "received": 10,
+      "pending": 0
+    },
+    "revenueCatPending": 0
+  }
+}

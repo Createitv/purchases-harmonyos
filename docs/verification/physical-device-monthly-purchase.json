@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-12-12T03:48:47.975Z",
+  "scope": "Real monthly Huawei sandbox purchase, acknowledgement, RevenueCat readback and notification",
+  "commit": "6eaa844ed770cc6cfb2dba1e93dee5f4663324fd",
+  "customer": {
+    "appUserID": "sdk-test:physical-device",
+    "entitlements": [
+      {
+        "identifier": "premium",
+        "productIdentifier": "premium.monthly",
+        "isActive": true,
+        "expirationDateMillis": 1809311964000
+      }
+    ]
+  },
+  "delivery": {
+    "productID": "premium.monthly",
+    "state": "active",
+    "acknowledgementRequired": false
+  },
+  "notifications": {
+    "received": 4,
+    "pending": 0,
+    "latest": {
+      "id": "8CFF2F31-4217-4A5E-A8F3-DF96051F4D28",
+      "type": "INITIAL_PURCHASE",
+      "receivedAt": 1797047148693,
+      "processed": true
+    }
+  },
+  "pendingSyncCount": 0,
+  "restore": {
+    "receipts": 1,
+    "premiumActive": true
+  },
+  "lifecycle": "Renewal, cancellation and expiration not yet accepted; provider expiry timestamp also appears on Huawei native management page."
+}

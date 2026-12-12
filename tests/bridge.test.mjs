@@ -155,3 +155,23 @@ test('one-time refund uses the original purchase timestamp required by the live 
         assert.notEqual(payload.updated_at, new Date(row.updatedAt).toISOString());
     } finally { f.close(); }
 });
+
+test('ended Huawei subscriptions cannot forward a future sandbox calendar date as current access', async () => {
+    const f = setup(); try {
+        const g = group(f.time, {}, { developerPayload: f.bridge.binding('alice') });
+        f.setCurrent(g); const verified = await f.verifier.verifyReceipt(certs.jws(g), f.bridge.binding('alice'));
+        const future = f.time + 180 * 86400000;
+        const row = { ...verified, purchasedAt: f.time - 1000, updatedAt: f.time, expiresAt: future };
+        for (const state of ['expired', 'revoked', 'billing_retry']) {
+            const payload = externalPurchase({ ...row, state }, 'alice').purchase;
+            assert.equal(payload.gives_access, false);
+            assert.equal(Date.parse(payload.current_period_ends_at), f.time);
+        }
+        const cancelled = externalPurchase({ ...row, state: 'active', autoRenewal: 'will_not_renew' }, 'alice').purchase;
+        assert.equal(cancelled.gives_access, true);
+        assert.equal(Date.parse(cancelled.current_period_ends_at), future);
+        const past = externalPurchase({ ...row, state: 'expired', expiresAt: f.time - 500 }, 'alice').purchase;
+        assert.equal(Date.parse(past.current_period_ends_at), f.time - 500);
+        assert.throws(() => externalPurchase({ ...row, state: 'expired', purchasedAt: f.time + 1 }, 'alice'), /period/);
+    } finally { f.close(); }
+});

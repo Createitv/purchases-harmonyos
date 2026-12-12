@@ -22,8 +22,12 @@ export function externalPurchase(row, customerID) {
             status: row.state === 'revoked' ? 'refunded' : 'owned' } };
     }
     if (row.productType !== 2 || !identifier(row.subscriptionID) || row.expiresAt < row.purchasedAt) throw Error('Invalid subscription identity');
+    // Huawei sandbox dates use a virtual calendar. Once access ends, forwarding a
+    // future period end can regrant access when an existing payment is replayed.
+    const periodEnd = row.state === 'active' ? row.expiresAt : Math.min(row.expiresAt, row.updatedAt);
+    if (periodEnd < row.purchasedAt) throw Error('Invalid subscription period');
     return { purchase: { ...common, object: 'external_subscription', source_subscription_identifier: prefix + row.subscriptionID,
-        current_period_starts_at: iso(row.purchasedAt), current_period_ends_at: iso(row.expiresAt),
+        current_period_starts_at: iso(row.purchasedAt), current_period_ends_at: iso(periodEnd),
         gives_access: row.state === 'active', status: row.state === 'active' ? 'active' : row.state === 'billing_retry' ? 'in_billing_retry' : 'expired',
         auto_renewal_status: row.autoRenewal ?? 'unknown' } };
 }

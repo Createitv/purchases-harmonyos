@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-12T03:51:29.648Z",
+  "scope": "First real Huawei monthly automatic renewal observed after force-stopping the test app; fresh signed query and RevenueCat notification/readback",
+  "initialPurchaseTime": 1797047134181,
+  "renewalPurchaseTime": 1797047434705,
+  "intervalMilliseconds": 300524,
+  "revenueCatNotifications": {
+    "received": 5,
+    "pending": 0,
+    "latest": {
+      "id": "AAB7DC3C-F28E-4D14-A3A0-5644FD36648F",
+      "type": "RENEWAL",
+      "receivedAt": 1797047439549,
+      "processed": true
+    }
+  },
+  "customer": {
+    "appUserID": "sdk-test:physical-device",
+    "entitlements": [
+      {
+        "identifier": "premium",
+        "productIdentifier": "premium.monthly",
+        "isActive": true,
+        "expirationDateMillis": 1811990364000
+      }
+    ]
+  },
+  "appWasForceStoppedBeforeRenewal": true,
+  "clientReceiptSubmissionRequired": false
+}
