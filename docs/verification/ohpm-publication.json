@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-12-12T04:33:53.943939+00:00",
+  "package": "purchases-harmonyos",
+  "version": "0.1.0",
+  "publisher": "Createitv",
+  "sourceCommit": "379759aa75fb389eaa86f3733afb428d57f00aa7",
+  "ci": "https://github.com/Createitv/purchases-harmonyos/actions/runs/48931040661",
+  "harSHA256": "c9c73619eaba28cb2c9898e7c236ace3b37eca277476712ef6281a1ddf2c7152",
+  "harBytes": 8586,
+  "cliSubmission": "Accepted; under review",
+  "dashboardStatus": "Under review",
+  "dashboardApplicationTime": "2026-12-12 12:31:14 Asia/Shanghai",
+  "publicRegistryReadback": {
+    "metadataHTTP": 404,
+    "isolatedInstall": "Package version not found while review is pending"
+  },
+  "publicInstallVerified": false,
+  "dashboard": "https://ohpm.openharmony.cn/#/cn/personalCenter/package",
+  "githubCandidateRelease": "https://github.com/Createitv/purchases-harmonyos/releases/tag/v0.1.0-ohpm.1",
+  "githubHARDownloadVerified": true
+}

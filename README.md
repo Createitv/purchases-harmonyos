@@ -37,7 +37,13 @@ npm run build:example
 
 Hvigor rejects project paths containing non-ASCII characters. The scripts copy the project to `/tmp/purchases-harmonyos-build` for compilation and leave the source in its original directory. Set `HARMONY_BUILD_ROOT` to another dedicated ASCII-only build directory and `DEVECO_ROOT` to your DevEco installation as needed.
 
-Add the HAR as a file dependency in your HarmonyOS project. For a source dependency, see `example/oh-package.json5`.
+The `purchases-harmonyos@0.1.0` OHPM submission is **under review** as of December 12, 2026. Public registry metadata and an isolated install are not available yet. After registry approval:
+
+```sh
+ohpm install purchases-harmonyos@0.1.0
+```
+
+During review, download the matching Release HAR from the [OHPM submission candidate release](https://github.com/Createitv/purchases-harmonyos/releases/tag/v0.1.0-ohpm.1) and add it as a file dependency. For a source dependency, see `example/oh-package.json5`. See [publication evidence](docs/verification/ohpm-publication.json).
 
 ```json
 {

@@ -116,3 +116,9 @@ Only the dedicated sandbox deployment was scaled to zero and automatically resto
 ## Submitted review candidate
 
 Implementation `5156034795c42a76fdfdc461f0bda2aad113441e` passed [GitHub Actions on Node 22 and 24](https://github.com/Createitv/purchases-harmonyos/actions/runs/48928658500), including 141 automated tests. The [community review release](https://github.com/Createitv/purchases-harmonyos/releases/tag/v0.1.0-community.1) contains the final 154-second English video and its checksums. The public video was downloaded without authentication and matched the exported SHA-256. RevenueCat Support ticket #91253 was independently read back with status Waiting on support; see [the submitted message](upstream-proposal.md). Official acceptance is pending.
+
+## OHPM distribution submission
+
+`purchases-harmonyos@0.1.0` was submitted by Createitv on December 12, 2026. The CLI accepted the upload, and the account dashboard independently shows **Under review**. Public metadata and a fresh cache-isolated install return package-not-found pending approval, so public OHPM installation is not claimed. The corresponding [GitHub candidate release](https://github.com/Createitv/purchases-harmonyos/releases/tag/v0.1.0-ohpm.1) provides the identical Release HAR; its anonymous download matched the submission SHA-256.
+
+Publication source `379759aa75fb389eaa86f3733afb428d57f00aa7` passed [Node 22/24 CI](https://github.com/Createitv/purchases-harmonyos/actions/runs/48931040661), with 141 automated tests. The final package name, publisher URL and release-mode HAR passed local prepublish validation and native consumer compilation. SDK and bridge runtime source behavior was unchanged for this packaging submission. See `verification/ohpm-candidate.json` and `verification/ohpm-publication.json`.
