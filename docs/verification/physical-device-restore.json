@@ -1,0 +1,16 @@
+{
+  "timestamp": 1797045898.918704,
+  "scope": "Real device restore after reinstall/restart; Huawei sandbox omits acknowledged non-consumables from client history",
+  "observed": [
+    {
+      "text": "Restore complete: 0 unique receipts.",
+      "bounds": "[0,0][0,0]",
+      "enabled": "true"
+    },
+    {
+      "text": "PASS: restore (0)",
+      "bounds": "[72,1400][1056,1446]",
+      "enabled": "true"
+    }
+  ]
+}

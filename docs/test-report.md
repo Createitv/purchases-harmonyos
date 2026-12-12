@@ -1,15 +1,15 @@
 # Validation report — 2026-12-12
 
-The English test app compiles and signs successfully, and its dedicated HTTPS backend is deployed. Real RevenueCat sandbox transport probes and a Huawei authentication comparison have passed. A physical-device non-consumable purchase, device acknowledgement and real Huawei purchase notification have now passed. **Subscription lifecycle, real Huawei refunds, final restore regression verification and production readiness remain incomplete.**
+The English test app compiles and signs successfully, and its dedicated HTTPS backend is deployed. Real RevenueCat sandbox transport probes and a Huawei authentication comparison have passed. A physical-device non-consumable purchase, device acknowledgement and real Huawei purchase notification have now passed. Restore and a real Huawei sandbox refund have now passed on-device. **Subscription lifecycle and production readiness remain incomplete.**
 
 ## Executed checks
 
 | Check | Recorded result | Scope |
 | --- | --- | --- |
 | Strict TypeScript compilation | Passed | SDK core types and declaration output |
-| Automated tests (Node 25.8.1) | **139 / 139 passed; 0 failed, 0 skipped** | Core, native adapters, cryptography, bridge, configuration, and HTTP integration |
+| Automated tests (Node 25.8.1) | **140 / 140 passed; 0 failed, 0 skipped** | Core, native adapters, cryptography, bridge, configuration, and HTTP integration |
 | Compatibility tests (Node 22.22.1) | **116 / 116 passed; 0 failed, 0 skipped** | Earlier baseline; current matrix is verified in GitHub Actions |
-| Implementation coverage | Lines **99.33%**, branches **88.79%**, functions **99.33%** | Loaded core/native/server implementations; not physical-device or store coverage |
+| Implementation coverage | Lines **99.34%**, branches **88.86%**, functions **99.34%** | Loaded core/native/server implementations; not physical-device or store coverage |
 | Dependency audit | **0 known vulnerabilities** | npm audit database at execution time; not a security certification |
 | Native HAR build | **BUILD SUCCESSFUL** | DevEco / HarmonyOS 6.1.1(24), ArkTS compilation and HAR packaging |
 | HAR consumer build | **BUILD SUCCESSFUL** | Test app consumes the packaged HAR and compiles both unsigned and signed sandbox HAPs |
@@ -60,9 +60,9 @@ The source directory contains non-ASCII characters, so scripts compile in an iso
 
 The authorized USB device was connected, the signed app installed and launched, and all three Huawei product names/prices returned successfully. Non-consumable sandbox checkout completed without a charge. The app reported completed verification, synchronization and acknowledgement. Independent backend and RevenueCat dashboard/API reads show `premium.lifetime` active, one delivery and zero pending sync. A real Huawei notification was received and processed.
 
-Restore exposed a real-device difference: Huawei omitted `purchaseDataList` for a product type with no purchases. The adapter now treats an omitted list as empty, and a regression test passes. Stage-specific errors make incomplete restores diagnosable. The fix compiles and is installed, but its final runtime restore check paused when the user switched the phone to Settings. Do not count the fix as device-verified until that check is resumed. The test app also now tracks backend readiness reactively so refresh/reconcile buttons enable correctly.
+Restore exposed a real-device difference: Huawei omitted `purchaseDataList` for a product type with no purchases. The adapter now treats an omitted list as empty, and a regression test passes. Stage-specific errors make incomplete restores diagnosable. The fixed adapter was installed and its runtime restore check passed. Huawei explicitly documents that acknowledged sandbox non-consumables no longer appear in queryPurchases; a zero-receipt restore is therefore expected, with fresh backend entitlements still active. The test app also now tracks backend readiness reactively so refresh/reconcile buttons enable correctly.
 
-An English video recording is in progress. Device connection/catalog and the purchase-result segments have been captured; payment-password entry is omitted. Final restore, restart, subscription renewal/cancellation/expiration, Huawei refund, retry/account-switching and closed-app lifecycle checks remain pending. The user must return control of the phone before automation continues.
+An English video recording is in progress. Device connection/catalog and the purchase-result segments have been captured; payment-password entry is omitted. Restore after reinstall/restart passed. A refund was submitted through Huawei createRefundRequest on the same physical device. Without a client reconciliation request, the backend observed revoked status, processed the Huawei refund notification, removed the RevenueCat entitlement, and processed the real RevenueCat CANCELLATION callback. The app then refreshed to INACTIVE. Replaying the old signed purchase receipt twice did not regrant access, require acknowledgement, or create another delivery; a different authenticated app customer could not claim it. Subscription renewal/cancellation/expiration and closed-app subscription lifecycle checks are in progress.
 
 RevenueCat webhook handling is deployed with a dedicated Authorization value and HMAC secret, scoped to the sandbox provider. Events are durably queued and deduplicated, then fresh customer data is read in a retrying worker; event payloads never directly grant/revoke access. Dashboard-issued TEST returned HTTP 200. An isolated synthetic external purchase/refund also produced real signed NON_RENEWING_PURCHASE and CANCELLATION callbacks that the worker processed. Those probes are not Huawei purchases/refunds and use a separate entitlement; the probe grant was revoked afterwards.
 
@@ -70,7 +70,7 @@ Public repository: https://github.com/Createitv/purchases-harmonyos. No RevenueC
 
 ## Evidence files
 
-- `verification/review-tests.log` (139 tests)
+- `verification/review-tests.log` (140 tests)
 - `verification/physical-device-purchase.json`
 - `verification/notification-delivery.json`
 - `verification/revenuecat-business-webhook-probe.json`
@@ -88,3 +88,7 @@ Public repository: https://github.com/Createitv/purchases-harmonyos. No RevenueC
 - `verification/artifact-manifest.json`
 
 Build artifacts are under `artifacts/`. That directory and local dependencies are excluded from Git.
+
+### Follow-up purchase and refund target verification
+
+A second real, acknowledged non-consumable purchase was returned as `premium.lifetime`, with a corresponding processed RevenueCat `NON_RENEWING_PURCHASE` callback. This does not establish a successful monthly subscription. The test app refund target now selects the latest purchase that has not been revoked, independently of the order in which background reconciliation observes older purchases. A regression test covers an older refunded order being observed after a newer purchase, empty accounts, and all orders refunded. Monthly subscription lifecycle acceptance remains pending.

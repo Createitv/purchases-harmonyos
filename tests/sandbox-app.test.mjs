@@ -68,6 +68,26 @@ test('test status and reconciliation are scoped to the authenticated customer', 
         const refreshed = await (await f.app.handle(request('/v1/test-status', alice))).json(); assert.equal(refreshed.lastObservedDelivery.state, 'revoked');
     } finally { f.close(); }
 });
+test('refund target uses the latest purchase rather than the most recently reconciled old order', async () => {
+    const f = await fixture(); try {
+        const customer = 'sdk-test:alice'; const alice = f.token(customer);
+        const initial = order(f.time, { developerPayload: f.app.bridge.binding(customer) }); f.setCurrent(initial);
+        const receipt = certs.jws(initial);
+        assert.equal((await f.app.handle(request('/v1/receipts', alice, { receipt }))).status, 200);
+        const older = JSON.parse(f.app.bridge.ledger.deliveriesForCustomer(customer)[0].row);
+        const newer = { ...older, orderID: 'newer-order', purchasedAt: older.purchasedAt + 1, updatedAt: older.updatedAt + 1 };
+        f.app.bridge.ledger.stage(newer, customer, receipt);
+        f.app.bridge.ledger.stage({ ...older, state: 'revoked', updatedAt: newer.updatedAt + 1 }, customer, receipt);
+        const status = await (await f.app.handle(request('/v1/test-status', alice))).json();
+        assert.equal(status.lastObservedDelivery.state, 'revoked');
+        assert.deepEqual(status.latestRefundableDelivery, { productID: newer.productID, purchaseOrderID: newer.orderID });
+        const empty = await (await f.app.handle(request('/v1/test-status', f.token('sdk-test:bob')))).json();
+        assert.equal(empty.latestRefundableDelivery, null);
+        f.app.bridge.ledger.stage({ ...newer, state: 'revoked', updatedAt: newer.updatedAt + 2 }, customer, receipt);
+        const refunded = await (await f.app.handle(request('/v1/test-status', alice))).json();
+        assert.equal(refunded.latestRefundableDelivery, null);
+    } finally { f.close(); }
+});
 test('configured webhook endpoint authenticates independently and reports durable processing to its customer and admin', async () => {
     const f = await fixture(true); try {
         const body = { event: { id: 'provider-event', type: 'EXPIRATION', app_id: 'app-test', environment: 'SANDBOX', app_user_id: 'sdk-test:alice' } };

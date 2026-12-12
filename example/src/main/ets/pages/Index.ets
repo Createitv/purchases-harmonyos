@@ -131,7 +131,7 @@ struct Index {
             const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
             if (!await iap.isSandboxActivated(context)) { this.ready = false; throw new Error('Refund testing requires an active Huawei sandbox.'); }
             const state = await this.session.status();
-            const order = state.lastObservedDelivery;
+            const order = state.latestRefundableDelivery;
             if (!order?.purchaseOrderID) { throw new Error('No verified order is available for this test account.'); }
             this.record(`Opening Huawei refund request for ${order.productID}`);
             await iap.createRefundRequest(context, order.purchaseOrderID);

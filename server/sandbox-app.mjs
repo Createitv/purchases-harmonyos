@@ -53,8 +53,11 @@ export async function createSandboxApplication(env) {
                 const rows = bridge.ledger.deliveriesForCustomer(customer);
                 const latest = rows.slice().sort((a, b) => b.version - a.version)[0];
                 const row = latest ? JSON.parse(latest.row) : null;
+                const refundable = rows.map(item => JSON.parse(item.row)).filter(item => item.state !== 'revoked')
+                    .sort((a, b) => b.purchasedAt - a.purchasedAt)[0];
                 return reply({ appUserID: customer, environment: 'SANDBOX', deliveryCount: rows.length,
                     pendingSyncCount: rows.filter(item => !item.synced).length,
+                    latestRefundableDelivery: refundable ? { productID: refundable.productID, purchaseOrderID: refundable.orderID } : null,
                     revenueCatNotifications: bridge.revenueCatWebhooks?.status(customer) ?? null,
                     lastObservedDelivery: row ? { productID: row.productID, purchaseOrderID: row.orderID, state: row.state,
                         updatedAt: row.updatedAt, acknowledgementRequired: row.shouldFinish } : null });

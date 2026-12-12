@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-12T03:27:59.412Z",
+  "scope": "Real refunded Huawei sandbox receipt; replay and account ownership checks",
+  "checks": [
+    {
+      "name": "Repeat synchronization of refunded Huawei receipt 1",
+      "http": 200,
+      "active": false,
+      "acknowledgementRequired": false
+    },
+    {
+      "name": "Repeat synchronization of refunded Huawei receipt 2",
+      "http": 200,
+      "active": false,
+      "acknowledgementRequired": false
+    },
+    {
+      "name": "Another app account cannot claim the real Huawei receipt",
+      "http": 503,
+      "unauthorizedGrant": false
+    },
+    {
+      "name": "Duplicate delivery count remains one",
+      "deliveryCount": 1,
+      "pending": 0,
+      "state": "revoked"
+    }
+  ]
+}

@@ -15,12 +15,14 @@ export interface SandboxConfig {
     entitlement: string;
 }
 export interface ObservedDelivery { productID: string; purchaseOrderID: string; state: string; updatedAt: number; acknowledgementRequired: boolean; }
+export interface RefundableDelivery { productID: string; purchaseOrderID: string; }
 export interface SandboxStatus {
     appUserID: string;
     environment: string;
     deliveryCount: number;
     pendingSyncCount: number;
     lastObservedDelivery: ObservedDelivery | null;
+    latestRefundableDelivery: RefundableDelivery | null;
 }
 
 export class SandboxSession {

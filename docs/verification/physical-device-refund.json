@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-12T03:27:05.440Z",
+  "scope": "Real Huawei sandbox non-consumable refund; no client reconcile before revocation observation",
+  "results": {
+    "/v1/test-status": {
+      "appUserID": "sdk-test:physical-device",
+      "environment": "SANDBOX",
+      "deliveryCount": 1,
+      "pendingSyncCount": 0,
+      "revenueCatNotifications": {
+        "received": 1,
+        "pending": 0,
+        "latest": {
+          "id": "6BD90E37-24BE-4414-9B01-94E1A54CA816",
+          "type": "CANCELLATION",
+          "receivedAt": 1797045959197,
+          "processed": true
+        }
+      },
+      "lastObservedDelivery": {
+        "productID": "premium.lifetime",
+        "state": "revoked",
+        "updatedAt": 1797046022165,
+        "acknowledgementRequired": false
+      }
+    },
+    "/v1/customer": {
+      "appUserID": "sdk-test:physical-device",
+      "entitlements": []
+    }
+  }
+}
