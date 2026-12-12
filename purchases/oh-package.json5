@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "description": "Unofficial HarmonyOS IAP client with a RevenueCat external purchases bridge",
   "main": "Index.ets",
-  "author": "Createitv",
+  "author": {
+    "name": "Createitv",
+    "url": "https://github.com/Createitv"
+  },
   "license": "MIT",
   "dependencies": {},
   "repository": "https://github.com/Createitv/purchases-harmonyos",

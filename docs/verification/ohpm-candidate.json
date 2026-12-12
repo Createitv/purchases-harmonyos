@@ -1,11 +1,11 @@
 {
-  "recordedAt": "2026-12-12T04:25:45.867433+00:00",
+  "recordedAt": "2026-12-12T04:29:53.923792+00:00",
   "package": "purchases-harmonyos",
   "version": "0.1.0",
   "publisher": "Createitv",
   "registry": "https://ohpm.openharmony.cn/ohpm/",
-  "harSHA256": "04a5ee48ddbafb12e894c0bf04e2c404d3fdd4fb5c5d0df8900e53f0feadf41e",
-  "harBytes": 8567,
+  "harSHA256": "c9c73619eaba28cb2c9898e7c236ace3b37eca277476712ef6281a1ddf2c7152",
+  "harBytes": 8586,
   "buildMode": "release",
   "compatibleSdkType": "HarmonyOS",
   "compatibleSdkVersion": 24,
@@ -16,5 +16,9 @@
     "failed": 0,
     "skipped": 0
   },
-  "publicationStatus": "Prepared for OHPM submission; registry approval/availability not yet asserted"
+  "publicationStatus": "Prepared for OHPM submission; registry approval/availability not yet asserted",
+  "author": {
+    "name": "Createitv",
+    "url": "https://github.com/Createitv"
+  }
 }
